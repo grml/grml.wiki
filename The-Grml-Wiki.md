@@ -1,5 +1,3 @@
-The Grml Wiki
-
 ![Grml logo](https://grml.org/img/logo.png)
 
 # Release specific information
