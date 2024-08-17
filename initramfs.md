@@ -7,14 +7,14 @@
 - You'll notice a strange error message due to an empty \$init if the
   rootfs can't be found.
   - (Possible) fix:
-    [initramfs-tools_fix_init.diff](http://grml.org/tmp/initramfs-tools_fix_init.diff)
+    [initramfs-tools_fix_init.diff](https://grml.org/tmp/initramfs-tools_fix_init.diff)
 
 <!-- -->
 
 - If you have quiet in your /proc/cmdline you can never reach any debug
   bootoption anymore.
   - Fix:
-    [initramfs-tools_do_be_quiet_if_using_debug.diff](http://grml.org/tmp/initramfs-tools_do_be_quiet_if_using_debug.diff)
+    [initramfs-tools_do_be_quiet_if_using_debug.diff](https://grml.org/tmp/initramfs-tools_do_be_quiet_if_using_debug.diff)
 
 ## live-initramfs
 
@@ -41,15 +41,15 @@
 
 <!-- -->
 
-- <http://grml.org/tmp/live-initramfs_support_nognome_panel_and_export_nofstab.diff>
+- <https://grml.org/tmp/live-initramfs_support_nognome_panel_and_export_nofstab.diff>
 
 <!-- -->
 
-- <http://grml.org/tmp/0001-support-new-bootoptions-and-environment-variables.patch>
+- <https://grml.org/tmp/0001-support-new-bootoptions-and-environment-variables.patch>
 
 <!-- -->
 
-- <http://grml.org/tmp/0002-display_install_driver_updates_only_if_it_can_be_executed.diff>
+- <https://grml.org/tmp/0002-display_install_driver_updates_only_if_it_can_be_executed.diff>
 
 <!-- -->
 

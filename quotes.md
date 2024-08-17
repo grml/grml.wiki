@@ -12,7 +12,7 @@
     grml 0.9 is an absolute linux hacker’s delight. I download and play with
     literally dozens of distributions just for grins and have had more fun
     with grml than any other. Some of you might want to take a look at
-    http://grml.org.
+    https://grml.org.
 
 ### IRC-quotes
 

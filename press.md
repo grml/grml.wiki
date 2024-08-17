@@ -2,7 +2,7 @@
 
 ## 2011.12
 
-<http://grml.org/press/2011.12.html>
+<https://grml.org/press/2011.12.html>
 
 - computerbase.de; [email](presse@computerbase.de);mru
 - derstandard.at; [email](online.webstandard@derStandard.at);mru
@@ -26,7 +26,7 @@
 
 ## 2011.05
 
-<http://grml.org/press/grml_2011.05.html>
+<https://grml.org/press/grml_2011.05.html>
 
 - computerbase.de; [email](presse@computerbase.de); RichiH
 - freshmeat.net;
@@ -52,7 +52,7 @@
 
 ## 2010.12
 
-<http://grml.org/press/grml_2010.12.html>
+<https://grml.org/press/grml_2010.12.html>
 
 - computerbase.de; [email](presse@computerbase.de); RichiH
 - freshmeat.net;

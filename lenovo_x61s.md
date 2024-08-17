@@ -1,10 +1,10 @@
 # grml / Linux on the Lenovo X61s
 
-[Mika](http://grml.org/team/#mika) bought a [Lenovo ThinkPad
+[Mika](https://grml.org/team/#mika) bought a [Lenovo ThinkPad
 X61s](http://shop.lenovo.com/SEUILibrary/controller/e/web/LenovoPortal/en_US/catalog.workflow:category.details?current-catalog-id=12F0696583E04D86B9B79B0FEC01C087&current-category-id=135A781CA29B4ECB9ADAD8E72CF6FD61)
 notebook on 25th of july 2007. The reference distribution is an updated
-version of [grml](http://grml.org/) 1.0-1 (the current
-[devel-release](http://grml.org/beta-tester/) featuring kernel
+version of [grml](https://grml.org/) 1.0-1 (the current
+[devel-release](https://grml.org/beta-tester/) featuring kernel
 2.6.22-grml). Mika is always using a grml-kernel, find its configuration
 [in the kernel-repository of
 grml](http://hg.grml.org/grml-kernel/file/tip/config/).
@@ -41,7 +41,7 @@ Resizing the Windows Vista partition worked fine using ntfsresize of
 ntfsprogs version 1.13.1-6+b2 and cfdisk of gnu-fdisk version 0.9.4-2.
 If you want to keep the ThinkVantage rescue partition just don't touch
 the first partition (see [screenshot of cfdisk of my partition
-setup](http://grml.org/x61s/partitions.png) for details). All you have
+setup](https://grml.org/x61s/partitions.png) for details). All you have
 to do to use ThinkVantage and/or Windows then is adding an entry to your
 bootmanager like the following for /etc/lilo.conf:
 
@@ -60,18 +60,18 @@ from /lib/libc.so.6) but fdisk v2.12r from util-linux works fine.
 The X61s doesn't have an optical drive (unless you have a docking
 station of course). I booted grml from USB pen (installing grml on usb
 pen via [grml2usb](usb)) and did a normal
-[grml2hd](http://grml.org/grml2hd/) installation (took about 5 minutes
+[grml2hd](https://grml.org/grml2hd/) installation (took about 5 minutes
 overall). As grml supports installation on external USB and firewire
 devices out-of-the-box that's not a big deal. If you want to install
 \*plain\* Debian (as in: not grml) just boot grml from usb pen and
 install Debian via
-[grml-debootstrap](http://grml.org/grml-debootstrap/).
+[grml-debootstrap](https://grml.org/grml-debootstrap/).
 
 ## Hardware details
 
-- [hwinfo output](http://grml.org/x61s/hwinfo.txt)
-- [lspci](http://grml.org/x61s/lspci.txt)
-- [lsusb](http://grml.org/x61s/lsusb.txt)
+- [hwinfo output](https://grml.org/x61s/hwinfo.txt)
+- [lspci](https://grml.org/x61s/lspci.txt)
+- [lsusb](https://grml.org/x61s/lsusb.txt)
 
 <!-- -->
 
@@ -132,7 +132,7 @@ X.org intel driver running:
 Multihead support works as well thanks to xrandr (more details regarding
 xrandr will follow in [my personal
 blog](http://michael-prokop.at/blog/)). See
-[xorg.conf](http://grml.org/x61s/xorg.conf) for details.
+[xorg.conf](https://grml.org/x61s/xorg.conf) for details.
 
 Just as a reference my current package versions:
 
@@ -196,12 +196,12 @@ does **not** work out-of-the-box because
 yet. But the current development version (hg tree) of Alsa source (which
 will become the next stable version) works fine. Grab my Debian packages
 for building it with module-assistant or the ready-to-go Debian package
-for 2.6.22-grml from <http://grml.org/x61s/>.
+for 2.6.22-grml from <https://grml.org/x61s/>.
 
 Tip: you have to enable the speaker item inside alsamixer to get output
 on your boxes, otherwise you'll have working sound only on the
 headphone. ;-) Check out
-[alsamixer.png](http://grml.org/x61s/alsamixer.png) as a reference for a
+[alsamixer.png](https://grml.org/x61s/alsamixer.png) as a reference for a
 working soundsetup.
 
 ## Harddisk
@@ -282,7 +282,7 @@ It is connected via USB and therefore uses the uhci-hcd kernel module.
 
 The thinkfinger package is not yet available in Debian's pool but it's
 sitting in the new queue already and targeted for experimental (see
-[\#409563](http://bugs.debian.org/409563) for details).
+[\#409563](https://bugs.debian.org/409563) for details).
 
 Hint: do not forget to load the uinput kernel module and of course make
 sure uhci-hcd is loaded as well.

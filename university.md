@@ -45,7 +45,7 @@ and wdiff are also available.
 
 The Java implementation by Sun isn't part of grml due to it's overhead.
 We recommend a harddisk installation of grml via
-[grml2hd](http://grml.org/grml2hd/) and installing Sun's Java/JRE
+[grml2hd](https://grml.org/grml2hd/) and installing Sun's Java/JRE
 afterwards. Just get the j2re.bin-file from
 [java.sun.com](http://java.sun.com/downloads/index.html) and then run:
 

@@ -1,6 +1,6 @@
 ## Google Summer of Code 2008
 
-[GRML](http://grml.org/) wants to take part in the [Google Summer of
+[GRML](https://grml.org/) wants to take part in the [Google Summer of
 Code 2008](http://code.google.com/soc/2008/) and with this page we are
 collecting ideas for our proposal. If you have a great idea for a
 project not on this list please put it in here. We would appreciate if

@@ -1,7 +1,7 @@
 # Issues regarding grml64 0.1
 
-You found a bug in [grml64 0.1](http://grml.org/) not yet mentioned on
-this page? [Please report it via grml.org/bugs/!](http://grml.org/bugs/)
+You found a bug in [grml64 0.1](https://grml.org/) not yet mentioned on
+this page? [Please report it via grml.org/bugs/!](https://grml.org/bugs/)
 (Please don't forget to add your name and mailadress so we contact you
 if we have further questions.) The grml-team will add bug-reports (plus
 their possible fixes) to this page then. Please do not add bug reports
@@ -10,7 +10,7 @@ without contact information on *this* page, thanks.
 ## Some general problems
 
 - Take a look at the [problems webpage in the grml-wiki](problems) and
-  [the release notes](http://grml.org/files/README-grml64-0.1.php).
+  [the release notes](https://grml.org/files/README-grml64-0.1.php).
 
 ## grml-terminalserver
 
@@ -43,5 +43,5 @@ grml-terminalserver if you don't need the "grub-PXE-bootmethod" at all.
 ## wmii's action keys using 'jkhl' do not work
 
 - The wmii package is broken upstream, see
-  [\#423521](http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=423521)
+  [\#423521](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=423521)
   for more details. \[Bugreport to the grml-team by Jan-Pieter Jacobs\]

@@ -52,7 +52,7 @@ Notice: date not fixed yet, using ‘XXX’ as placeholder for now instead.
   - Grab [daily snapshots](http://daily.grml.org/) and check out what's
     broken
   - Test
-    [bootoptions](http://git.grml.org/?p=grml-live.git;a=blob_plain;f=templates/GRML/grml-cheatcodes.txt;hb=HEAD)
+    [bootoptions](https://git.grml.org/?p=grml-live.git;a=blob_plain;f=templates/GRML/grml-cheatcodes.txt;hb=HEAD)
   - Play with live-snapshot/persistent root feature,
     debs/script\[s\]/... bootoptions
 - Audit grml-packages (what needs to be updated, any cool new

@@ -1,7 +1,7 @@
 live-initramfs) some bootoptions might not work as expected or changed
 its behaviour. The grml team is working on merging outstanding features.
 If you think you found a bootoption that does not work as
-expected/documented please [report it](http://grml.org/bugs/).
+expected/documented please [report it](https://grml.org/bugs/).
 
 ## executing grml-terminalserver fails
 

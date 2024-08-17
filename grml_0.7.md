@@ -1,7 +1,7 @@
 # Issues regarding grml 0.7
 
-You found a bug in [grml 0.7](http://grml.org/) not yet mentioned on
-this page? [Please report it via grml.org/bugs/!](http://grml.org/bugs/)
+You found a bug in [grml 0.7](https://grml.org/) not yet mentioned on
+this page? [Please report it via grml.org/bugs/!](https://grml.org/bugs/)
 (Please don't forget to add your name and mailadress so we contact you
 if we have further questions.) The grml-team will add bug-reports (plus
 their possible fixes) to this page then. Please do not add bug reports

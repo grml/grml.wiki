@@ -6,7 +6,7 @@ release.
 ## Unsorted todos
 
 - update [kernel 2.6.33-grml](http://bts.grml.org/grml/issue763)
-- [Grml CD content](http://grml.org/cds/) (one further page of text) -
+- [Grml CD content](https://grml.org/cds/) (one further page of text) -
   <http://etherpad.com/nqSJaMqosm>
 
 ## Test environments
@@ -56,5 +56,5 @@ release.
 | xkeyboard=de | \-      | \-     | \-                |
 
 Feel free to grab
-[grml-cheatcodes.txt](http://git.grml.org/?p=grml-live.git;a=blob_plain;f=templates/GRML/grml-cheatcodes.txt;hb=HEAD)
+[grml-cheatcodes.txt](https://git.grml.org/?p=grml-live.git;a=blob_plain;f=templates/GRML/grml-cheatcodes.txt;hb=HEAD)
 and add further bootoptions you've tested.

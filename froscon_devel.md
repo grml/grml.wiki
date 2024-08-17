@@ -18,11 +18,11 @@
   netbootpackage on daily.grml.org or integration of netboot features in
   the main initramfs ===== hg to git migration ===== \* Provide complete
   git multiuser environment useable for migration \* gitweb -
-  http://git.grml.org (''\$projectroot = "/var/cache/git"'') \*
+  https://git.grml.org (''\$projectroot = "/var/cache/git"'') \*
   git-daemon - git://git.grml.org:REPONAME (base-path=/var/cache/git
   /var/cache/git)\\ \* gitosis - ssh://git@git.grml.org/REPONAME \*
   migration using
-  \[\[git://repo.or.cz/fast-export.git\|hg-fast-export.sh](http://grml.org/team/)
+  \[\[git://repo.or.cz/fast-export.git\|hg-fast-export.sh](https://grml.org/team/)
   - NOTE: does not support multiple heads on one branch
   - merge all heads on hg.grml.org or convert to real branches
   - grml-runit, grml-terminalserver, hg-doc, grml-kernel

@@ -1,15 +1,15 @@
 # Issues regarding grml 0.5
 
-You found a bug in [grml 0.5](http://grml.org/) not yet mentioned on
+You found a bug in [grml 0.5](https://grml.org/) not yet mentioned on
 this page or in [the grml bug tracking system](http://bugs.grml.org/)?
-[Please report it!](http://grml.org/bugs/)
+[Please report it!](https://grml.org/bugs/)
 
 ## Hotplug
 
 - Due to the switch to hotplug-light in grml 0.5 there were some issues
   reported with scripts in /etc/hotplug/usb. If you encounter problems
   especially with hotplugging USB hardware, please report them via the
-  ways described at <http://wiki.grml.org/doku.php?id=bugs>
+  ways described at [bugs](bugs).
 
 ## Booting and hotplug
 
@@ -47,8 +47,8 @@ extensions when wpa_supplicant is running. Adjust \$OPTIONS in
 - Some styles from the 'Styles' menu don't work as assumed because they
   use fonts which are not available on the live-CD. Seems to be related
   to
-  [\#292554](http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=292554).
-  Fix: [fluxbox.fix](http://grml.org/scripts/fluxbox.fix)
+  [\#292554](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=292554).
+  Fix: [fluxbox.fix](https://grml.org/scripts/fluxbox.fix)
 
 ## MySQL
 
@@ -93,8 +93,8 @@ extensions when wpa_supplicant is running. Adjust \$OPTIONS in
     removing from list!
 
 - This problem is caused by package artwiz-cursor. The problem has been
-  reported to [the debian BTS](http://bugs.debian.org/)
-  ([\#341397](http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=341397)).
+  reported to [the debian BTS](https://bugs.debian.org/)
+  ([\#341397](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=341397)).
   Either remove the package running 'apt-get remove artwiz-cursor' or
   use the workaround mentioned in the bugreport
-  ([\#341397](http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=341397)).
+  ([\#341397](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=341397)).

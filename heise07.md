@@ -2,7 +2,7 @@
 
 You found a bug in the heise-release of grml 1.1 (being a release
 candidate for grml 1.1) not yet mentioned on this page? [Please report
-it via grml.org/bugs/!](http://grml.org/bugs/) (Please don't forget to
+it via grml.org/bugs/!](https://grml.org/bugs/) (Please don't forget to
 add your name and mailadress so we contact you if we have further
 questions.) The grml-team will add bug-reports (plus their possible
 fixes) to this page then. Please do *not* add bug reports (especially
@@ -11,7 +11,7 @@ without contact information) on *this* page, thanks.
 ## Some general problems
 
 - Take a look at the [problems webpage in the grml-wiki](problems) and
-  check out [the FAQ](http://grml.org/faq/).
+  check out [the FAQ](https://grml.org/faq/).
 
 ## Some software is missing!
 
@@ -26,11 +26,11 @@ without contact information) on *this* page, thanks.
 ## Some bootoptions do not work as expected
 
 - grml is based on a completely new framework named
-  [grml-live](http://grml.org/grml-live/) which allows building the
+  [grml-live](https://grml.org/grml-live/) which allows building the
   grml-ISO with one single command. Some few bootoptions do not
   completely work as expected (due to a new toolchain in the initial
   booting sequence), if you think you found such a bootoption please
-  [let us know](http://grml.org/bugs/).
+  [let us know](https://grml.org/bugs/).
 
 ## some PCMCIA WLAN cards don't work out of the box
 

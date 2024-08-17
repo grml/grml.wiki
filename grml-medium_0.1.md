@@ -1,8 +1,8 @@
 # Issues regarding grml-medium 0.1
 
-You found a bug in [grml-medium 0.1](http://grml.org/) not yet mentioned
+You found a bug in [grml-medium 0.1](https://grml.org/) not yet mentioned
 on this page? [Please report it via
-grml.org/bugs/!](http://grml.org/bugs/) (Please don't forget to add your
+grml.org/bugs/!](https://grml.org/bugs/) (Please don't forget to add your
 name and mailadress so we contact you if we have further questions.) The
 grml-team will add bug-reports (plus their possible fixes) to this page
 then. Please do not add bug reports without contact information on
@@ -12,7 +12,7 @@ then. Please do not add bug reports without contact information on
 
 - Take a look at the [problems webpage in the grml-wiki](problems) and
   [the release
-  notes](http://grml.org/changelogs/README-grml-medium-0.1/).
+  notes](https://grml.org/changelogs/README-grml-medium-0.1/).
 
 ## A bootoption does not work as it does before!
 
@@ -20,7 +20,7 @@ then. Please do not add bug reports without contact information on
   some bootoptions might not work as expected or changed its behaviour.
   The grml team is working on merging outstanding features. If you think
   you found a bootoption that does not work as expected/documented
-  please [report it](http://grml.org/bugs/).
+  please [report it](https://grml.org/bugs/).
 
 ## executing grml-terminalserver fails
 

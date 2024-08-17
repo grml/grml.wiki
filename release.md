@@ -1,7 +1,7 @@
 # Release
 
 This page provides some details about the process of a new grml release.
-This is [mika's](http://grml.org/team/#mika) todo- and checklist:
+This is [mika's](https://grml.org/team/#mika) todo- and checklist:
 
 - fix any outstanding [release stopper
   issues](http://bts.grml.org/grml/issue?%40search_text=&title=&%40columns=title&topic=12&id=&%40columns=id&creation=&creator=&activity=&%40columns=activity&actor=&priority=&%40sort=priority&%40group=priority&status=-1%2C1%2C2%2C3%2C4%2C5%2C6%2C7&%40columns=status&assignedto=&%40columns=assignedto&%40pagesize=50&%40startwith=0&%40sortdir=on&%40queryname=&%40action=search)
@@ -23,7 +23,7 @@ for f in \* ; do chroot \$f/grml_chroot grep-status -F Status -e
 "\${f}\_grep-status" ; done perl get_sources grml\_\$ID/grml\_\$ID.yaml
 perl gen_index\</code\>
 
-- update [online FAQ](http://grml.org/faq/):
+- update [online FAQ](https://grml.org/faq/):
   - create backup of old FAQ (to be able to provide FAQ for older
     releases)
 - update package grml-docs:
@@ -56,8 +56,8 @@ perl gen_index\</code\>
     * provide rc1 of all flavours:
       * sign sha1 of ISO files with gpg
       * push ISOs to mirror
-    * update [[http://wiki.grml.org/|wiki.grml.org]] (release stuff, check for deprecated stuff)
-    * update grml.org: [[http://grml.org/|startpage]], [[http://grml.org/download/|download]], [[http://grml.org/screenshots/|screenshots]], static_bottom, [[http://grml.org/news/|news]], [[http://grml.org/changelogs/|changelogs]], [[http://grml.org/roadmap/|roadmap]], [[http://grml.org/kernel/|kernel]], rss, [[http://grml.org/search/|search]]
+    * update [[https://wiki.grml.org/|wiki.grml.org]] (release stuff, check for deprecated stuff)
+    * update grml.org: [[https://grml.org/|startpage]], [[https://grml.org/download/|download]], [[https://grml.org/screenshots/|screenshots]], static_bottom, [[https://grml.org/news/|news]], [[https://grml.org/changelogs/|changelogs]], [[https://grml.org/roadmap/|roadmap]], [[https://grml.org/kernel/|kernel]], rss, [[https://grml.org/search/|search]]
       * mention rc1 in [[http://grml.supersized.org|devel-blog]]
 
 Repeat all the steps if necessary (rc1-\>rc2). Finally rerun all the

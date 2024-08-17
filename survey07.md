@@ -125,13 +125,13 @@ either:
 
 - *setting the according timezone*, especially people from outside
   at/de/ch explored this problem; fix: code adjustments in grml2hd and
-  [detailed documentation in the FAQ](http://grml.org/faq/#timezone)
+  [detailed documentation in the FAQ](https://grml.org/faq/#timezone)
 - *changing the language setup*; fix: has been [documented in more
-  detail in the faq](http://grml.org/faq/#language))
+  detail in the faq](https://grml.org/faq/#language))
 - *framebuffer*; fix: using bootoptions 'nofb' or 'vga=ask' usually
   fixes it
 - *understanding of /etc/runlevel.conf concept*; fix: this is documented
-  in [the FAQ](http://grml.org/faq/#init) and Mika wrote
+  in [the FAQ](https://grml.org/faq/#init) and Mika wrote
   grml-setservices to configure startup of the most common initscripts
 - *booting from USB-CDROM*; fix: the mounting routine in initrd of grml
   has been rewritten so people shouldn't need bootoptions 'scandelay' or
@@ -189,7 +189,7 @@ attraction.
 one grml version.
 
 **Conclusion**: we have a good number of
-<http://grml.org/beta-tester/betatesters> and people definitely prefer
+<https://grml.org/beta-tester/betatesters> and people definitely prefer
 the latest stable release. On the other side we have many users who use
 several flavours and different version at the same time. The backwards
 compability seems to be at a good level as several people still use
@@ -222,7 +222,7 @@ pretty old grml versions and some of them update the system only partly
 people use it at work, for customers and there are some users out there
 who customize grml according to their very own needs. Customization
 (boot splashes, booting scripts,...) is important. The [customization
-framework](http://grml.org/config/) is used by many users though not all
+framework](https://grml.org/config/) is used by many users though not all
 users are yet aware of it.
 
 #### How do you obtain grml? Internet (http, ftp, bittorent or rsync?), magazines (Linux-Magazin, Linux-User,...), CD from friends?
@@ -429,7 +429,7 @@ it's just a matter of time and money until such an utility exists.
   would pull in xfce or gnome or kde along with some appropriate apps
   for them
 
-Check out [grml-debootstrap](http://grml.org/grml-debootstrap/) and its
+Check out [grml-debootstrap](https://grml.org/grml-debootstrap/) and its
 PACKAGES feature.
 
 - add nanoblogger
@@ -520,7 +520,7 @@ grml.
 
 - using persistent storage for storing settings would be great
 
-Huh?! [Configuration framework](http://grml.org/config/) exists.
+Huh?! [Configuration framework](https://grml.org/config/) exists.
 
 - Patching the latest version of speakup into the kernel and latest
   version of the software synthesizer would also be great
@@ -587,7 +587,7 @@ It's always growing, feel free to contribute on your own too.
 
 - a few tips regarding zsh, manpage is just so big
 
-Check out [grml.org/zsh/](http://grml.org/zsh/).
+Check out [grml.org/zsh/](https://grml.org/zsh/).
 
 - The issue with Speakup spelling words comes to mind, but I believe
   this is already fixed in the development versions?

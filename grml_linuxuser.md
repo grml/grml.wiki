@@ -14,7 +14,7 @@
 
 You found a bug in [the grml LinuxUser
 edition](http://www.linux-user.de/) not yet mentioned on this page?
-[Please report it!](http://grml.org/bugs/) (Please don't forget to add
+[Please report it!](https://grml.org/bugs/) (Please don't forget to add
 your name and mailadress so we contact you if we have further
 questions.)
 

@@ -3,7 +3,7 @@
 Here you will find some tips how to use wireless-lan (WLAN) with grml.
 Basically WLAN should work out-of-the-box on grml, if consider any
 problems check out the tips on this page. If you still notice problems
-feel free to [contact us](http://grml.org/contact/).
+feel free to [contact us](https://grml.org/contact/).
 
 ### status of some WLAN-devices
 

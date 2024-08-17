@@ -64,18 +64,18 @@ that are compiled in a seperate (pdf)latex-run (FIXXME: how?).
 
 ## Scripts
 
-- [Makefile](http://grml.org/keytex/Makefile.txt): for easy use and
+- [Makefile](https://grml.org/keytex/Makefile.txt): for easy use and
   generation of all the files
-- [serveradministration.pdf.info](http://grml.org/keytex/serveradministration.pdf.info.txt):
+- [serveradministration.pdf.info](https://grml.org/keytex/serveradministration.pdf.info.txt):
   synchronise xpdf with [keyjnote](http://keyjnote.sourceforge.net/)
-- [nextPage.sh](http://grml.org/keytex/nextPage.sh.txt): go to next
+- [nextPage.sh](https://grml.org/keytex/nextPage.sh.txt): go to next
   slide
-- [prevPage.sh](http://grml.org/keytex/prevPage.sh.txt): go to previous
+- [prevPage.sh](https://grml.org/keytex/prevPage.sh.txt): go to previous
   slide
-- [presentation.py](http://grml.org/keytex/presentation.txt): click box
+- [presentation.py](https://grml.org/keytex/presentation.txt): click box
   for binding right and left click of mouse to nextPage.sh and
   prevPage.sh
-- [pyclock.py](http://grml.org/keytex/pyclock.txt): display local system
+- [pyclock.py](https://grml.org/keytex/pyclock.txt): display local system
   time
 
 ## Wishlist / Todo

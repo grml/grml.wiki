@@ -1,8 +1,8 @@
 # Issues regarding grml 0.6
 
-You found a bug in [grml 0.6](http://grml.org/) not yet mentioned on
+You found a bug in [grml 0.6](https://grml.org/) not yet mentioned on
 this page or in [the grml bug tracking system](http://bugs.grml.org/)?
-[Please report it!](http://grml.org/bugs/) (Please don't forget to add
+[Please report it!](https://grml.org/bugs/) (Please don't forget to add
 your name and mailadress so we contact you if we have further
 questions.)
 
@@ -28,7 +28,7 @@ questions.)
 ## GRMLCFG does not work with floppy disk
 
 - bootoption autoconfig, activated by default and part of [the grml
-  config framework](http://grml.org/config/), does not work with floppy
+  config framework](https://grml.org/config/), does not work with floppy
   disks. floppy disks with label GRMLCFG can't be located by blkid
   anymore, so grml.sh/config.tbz aren't used. Workaround: use another
   medium like harddisk partition. Issue has been forwarded [to BTS
@@ -37,7 +37,7 @@ questions.)
 
 ## some PCMCIA WLAN cards don't work
 
-- As mentioned in the [changelog](http://grml.org/files/README-0.6.txt)
+- As mentioned in the [changelog](https://grml.org/files/README-0.6.txt)
   pcmcia­utils replace pcmcia-cs. Some kernel drivers (like for example
   PCMCIA WLAN cards) are not autoloaded by default. They should work
   anyway by loading the module manually. Run 'hwinfo --netcard' to

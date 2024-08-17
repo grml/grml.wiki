@@ -1,8 +1,8 @@
 # Issues regarding grml-medium 2009.05
 
-You found a bug in [grml-medium 2009.05](http://grml.org/) not yet
+You found a bug in [grml-medium 2009.05](https://grml.org/) not yet
 mentioned on this page? [Please report it via
-grml.org/bugs/!](http://grml.org/bugs/) (Please don't forget to add your
+grml.org/bugs/!](https://grml.org/bugs/) (Please don't forget to add your
 name and mailadress so we contact you if we have further questions.) The
 grml-team will add bug reports (plus their possible fixes) to this page
 then. Please do not add bug reports without contact information on
@@ -12,7 +12,7 @@ then. Please do not add bug reports without contact information on
 
 - Take a look at the [problems webpage in the grml-wiki](problems) and
   [the release
-  notes](http://grml.org/changelogs/README-grml-medium-2009.05/).
+  notes](https://grml.org/changelogs/README-grml-medium-2009.05/).
 
 ## Booting with Qemu does not work
 
@@ -24,8 +24,7 @@ then. Please do not add bug reports without contact information on
 - When booting via PXE the /etc/resolv.conf is not set up accordingly
   due to use of resolvconf. Reported and bugfix by Andreas Thienemann.
   Solution for users:
-  - The [netboot
-    packages](http://wiki.grml.org/doku.php?id=terminalserver#grml_netboot_packages)
+  - The [netboot packages](terminalserver#grml-netboot-packages)
     include the fix already.
   - If you don't use the provided netboot packages just execute 'au ;
     agi live-initramfs' before starting grml-terminalserver.

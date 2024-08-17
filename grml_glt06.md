@@ -59,7 +59,7 @@
 ## Bugs/Problems
 
 You found a bug in the grml [GLT06](http://linuxtage.at/) release not
-yet mentioned on this page? [Please report it!](http://grml.org/bugs/)
+yet mentioned on this page? [Please report it!](https://grml.org/bugs/)
 (Please don't forget to add your name and mailadress so we contact you
 if we have further questions.)
 

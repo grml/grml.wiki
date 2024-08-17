@@ -6,7 +6,7 @@ CLT07 is exclusive available on [Chemnitzer LinuxTage
 2007](http://chemnitzer.linux-tage.de/) only.*
 
 You found a bug in the grml CLT07 edition not yet mentioned on this
-page? [Please report it via grml.org/bugs/!](http://grml.org/bugs/)
+page? [Please report it via grml.org/bugs/!](https://grml.org/bugs/)
 (Please don't forget to add your name and mailadress so we contact you
 if we have further questions.) The grml-team will add bug-reports (plus
 their possible fixes) to this page then. Please do not add bug reports
@@ -34,11 +34,11 @@ thanks.
   on of course then). \[mika\]
 - installation on external usb/firewire devices does not work
   out-of-the-box when using lilo because initramfs-tools is still broken
-  upstream (see [\#401916](http://bugs.debian.org/401916)). As we create
+  upstream (see [\#401916](https://bugs.debian.org/401916)). As we create
   and use initrd/initramfs by default now we don’t want the previous ~10
   seconds delay. If you are using Grub as bootmanager (select it in [the
   according grml2hd
-  dialog](http://grml.org/grml2hd/gallery/.tmp/18-choose-bootmanager.png.html)
+  dialog](https://grml.org/grml2hd/gallery/.tmp/18-choose-bootmanager.png.html)
   if you want) the problem does not exist, but please notice that you
   might have to adjust the root(hd..) line in bootmenu of grub manually,
   according to the device you are booting from. If you are using lilo as
