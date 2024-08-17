@@ -18,7 +18,7 @@ device:
 
 ## grml2usb
 
-<http://git.grml.org/?p=grml2usb.git> will perform all the annoying
+<https://git.grml.org/?p=grml2usb.git> will perform all the annoying
 procedures automatically with one single command line for you (except
 for the device partitioning of course)! Make sure you have a recent
 version of the grml2usb Debian package installed. Check out
@@ -105,7 +105,7 @@ Kernel-Mode-Setting" due to bugs in the drivers.)
 ## Problems?
 
 - Check out [Booting from USB pen: troubleshooting and
-  pitfalls](http://michael-prokop.at/blog/2007/04/22/booting-from-usb-pen-troubleshooting-and-pitfalls/)
+  pitfalls](https://michael-prokop.at/blog/2007/04/22/booting-from-usb-pen-troubleshooting-and-pitfalls/)
 - Try to boot with 'grml noapic noacpi pci=noacpi' - some laptops seem
   to have problems with ACPI and the usb/firewire-modules.
 - Maybe syslinux was not properly installed on the USB device. Some

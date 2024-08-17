@@ -59,7 +59,7 @@ apt-howto](http://www.debian.org/doc/manuals/apt-howto/ch-apt-get.en.html).
 See [grml.org/files/](https://grml.org/files/) for instructions how to
 use the grml-repository. You can use the grml-repos even if you don't
 use a grml-system but any other Debian system. With introduction of
-[apt-0.6](http://www.debian.org/doc/manuals/securing-debian-howto/ch7.en.html#s-apt-0.6)
+[apt-0.6](https://www.debian.org/doc/manuals/securing-debian-manual/deb-pack-sign.en.html#apt-0.6)
 it's possible to check integrity of the packages. The following warnings
 will disappear then:
 
@@ -90,47 +90,34 @@ Or even simpler, in one line:
 
 ### General
 
-- [Debian.org](http://www.debian.org/)
-- [apt-get.org](http://www.apt-get.org/)
-- [backports.org](http://www.backports.org/)
-- [snapshot.debian.net](http://snapshot.debian.net/)
-- [alioth.debian.org](https://alioth.debian.org/)
-- [debaday](http://debaday.debian.net/)
+- [Debian.org](https://www.debian.org/)
+- [backports.debian.org](https://backports.debian.org/)
+- [snapshot.debian.org](https://snapshot.debian.org/)
+- [debaday](https://debaday.debian.net)
 
 <!-- -->
 
-- [planet.debian.net](http://planet.debian.net/)
-- [debianplanet.org](http://www.debianplanet.org/)
+- [Debian Planet](https://planet.debian.org)
 - [debianhelp.co.uk](http://www.debianhelp.co.uk/)
-- [debian-administration.org](http://www.debian-administration.org/)
 
 ### Getting help
 
 - [\#debian.de FAQ](http://channel.debian.de/faq/index.html)
-- [debianforum.de](http://debianforum.de) -- German Forum
-- [dugfaq](http://dugfaq.sylence.net/)
-- [debianhelp.org](http://www.debianhelp.org/)
-- [mailinglists](http://lists.debian.org/)
+- [debianforum.de](https://debianforum.de) -- German Forum
+- [mailinglists](https://lists.debian.org/)
 
 ### Packages/Bugs
 
-- [packages.debian.org](http://packages.debian.org/)
-- [Debian-Pkg.](http://www.debian.org/distrib/packages)
-- [Health Status](http://dehs.alioth.debian.org/)
-- [Package Tracking
-  System](http://packages.qa.debian.org/common/index.html)
-- [Bug Tracking System](http://bugs.debian.org/)
-- [critical bugs](http://bugs.debian.org/release-critical/)
-- [serious
-  bugs](http://bugs.debian.org/cgi-bin/pkgreport.cgi?severity=serious)
-- [grave
-  bugs](http://bugs.debian.org/cgi-bin/pkgreport.cgi?severity=grave)
+- [packages.debian.org](https://packages.debian.org/)
+- [Debian-Pkg.](https://www.debian.org/distrib/packages)
+- [Package Tracking System](https://tracker.debian.org/)
+- [Bug Tracking System](https://bugs.debian.org/)
+- [critical bugs](https://bugs.debian.org/release-critical/)
+- [serious bugs](https://bugs.debian.org/cgi-bin/pkgreport.cgi?severity=serious)
+- [grave bugs](https://bugs.debian.org/cgi-bin/pkgreport.cgi?severity=grave)
 
 ### Developers
 
-- [Debian Developers' Corner](http://www.debian.org/devel/)
-- [Debian New Maintainers'
-  Guide](http://www.debian.org/doc/manuals/maint-guide/index.en.html)
-- [Debian
-  Reference](http://www.debian.org/doc/manuals/reference/reference.de.html)
-- [DebianHowto.de (german)](http://www.debianhowto.de/)
+- [Debian Developers' Corner](https://www.debian.org/devel/)
+- [Debian New Maintainers' Guide](https://www.debian.org/doc/manuals/maint-guide/)
+- [Debian Reference](https://www.debian.org/doc/manuals/reference/)

@@ -5,7 +5,7 @@
 Starting with version 1.0 grml uses UTF-8 as default encoding. The main
 reason for this change is that all the other major Linux distributions
 (including
-[Debian](http://www.debian.org/releases/etch/i386/release-notes/ch-whats-new.en.html))
+[Debian](https://www.debian.org/releases/etch/i386/release-notes/ch-whats-new.en.html))
 use UTF-8 as well nowadays.
 
 ## UTF-8 on grml
@@ -95,7 +95,7 @@ list.
 
 - mrxvt
 - aterm
-- centericq (check [centerim](http://repo.or.cz/w/centerim.git) for
+- centericq (check [centerim](https://repo.or.cz/w/centerim.git) for
   updates or use package centericq-utf8 or centericq via luit)
 
 Notice: software known to cause problems with UTF-8 is started within a
@@ -190,14 +190,11 @@ wrapper script that changes all the UTF-8 stuff inside your environment
 then. finally you can also invoke your applications via the luit
 wrapper, for example via 'LANG=de_DE.iso88591 luit zsh'.
 
-## Further useful ressources
+## Further useful resources
 
 - [UTF8 Broken Apps @
-  wiki.debian.org](http://wiki.debian.org/UTF8BrokenApps)
+  wiki.debian.org](https://wiki.debian.org/UTF8BrokenApps)
 - [HOWTO Make your system use unicode/utf-8 @
-  Gentoo-Wiki](http://www.gentoo-wiki.info/UTF-8)
+  Gentoo Wiki](https://wiki.gentoo.org/wiki/UTF-8)
 - [UTF-8 and Unicode FAQ for Unix/Linux by Markus
-  Kuhn](http://www.cl.cam.ac.uk/~mgk25/unicode.html)
-- [Step by step introduction to switching your debian installation to
-  utf-8
-  encoding.](http://www.linux-cjk.net/Console/garabik/garabik.howto.html)
+  Kuhn](https://www.cl.cam.ac.uk/~mgk25/unicode.html)

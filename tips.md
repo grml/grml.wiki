@@ -31,7 +31,7 @@ syslinux.cfg/isolinux.cfg
 Your computer can not boot from CD-ROM but provides a floppy disk? Take
 a look at [ubcd4win](http://ubcd4win.com/faq.htm#floppy), [Smart Boot
 Manager](http://linux.simple.be/tools/sbm) or [Plop Boot
-Manager](http://www.plop.at/en/bootmanager.html), they provide support
+Manager](https://www.plop.at/en/bootmanagers.html), they provide support
 for booting from CD-ROM via a special floppy disk.
 
 ## Mount USB-stick
@@ -227,9 +227,6 @@ You can use ptune to change the channel.
 
     # ptune --freqtable pal-europe --tuner-num 0 --input /dev/video0 --channel SE1
 
-More information (especially for the firmware-stuff) available on:
-<http://home.comcast.net/~alf_park/mythtv.html>
-
 Even more informnation is in the wiki on the Homepage of ivtv at
 www.ivtvdriver.org
 
@@ -256,7 +253,7 @@ www.ivtvdriver.org
 - manpages-posix-dev
 - mew
 - msttcorefonts
-- [monotone](http://www.venge.net/monotone/)
+- [monotone](https://www.monotone.ca)
 - openswan
 - oprofile
 - osirisd + osirismd

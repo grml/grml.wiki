@@ -27,7 +27,7 @@ Debian/sid and Ubuntu precise/universe and Ubuntu quantal/universe:
 
 If you're running Debian/squeeze you can just use [the grml-rescueboot
 package from Debian
-wheezy/sid](http://packages.debian.org/sid/all/grml-rescueboot/download).
+wheezy/sid](https://packages.debian.org/sid/all/grml-rescueboot/download).
 
 If you're using a different system/distribution the following commands
 should set up grml-rescueboot for you:
