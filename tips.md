@@ -19,7 +19,7 @@ german keyboard and settings (\$LANG, \$LC\_...). If you have a running
 grml-system and want to switch between german and english use
 "grml-lang", for example "grml-lang de" to switch to german settings.
 Take a look at the [language section in the
-FAQ](http://grml.org/faq/#language) for more details.
+FAQ](https://grml.org/faq/#language) for more details.
 
 If you want to change the default keyboard layout, you just have to
 append (really append it! Does not work if it is the first argument in
@@ -38,15 +38,15 @@ for booting from CD-ROM via a special floppy disk.
 
 If your **usb-stick** has a partition like /dev/sda1 just use 'mount
 /mnt/external1' to mount it. 'mount /mnt/external' corresponds to
-/dev/sda. \[Tip by [mika](http://grml.org/team/)\]
+/dev/sda. \[Tip by [mika](https://grml.org/team/)\]
 
 ## Install (plain) Debian via Grml
 
 It is possible to install a plain(!) Debian system via Grml. This might
 be useful for example if Debian does not boot on your hardware but Grml
 does. This is possible via running
-[grml-debootstrap](http://grml.org/grml-debootstrap/). \[Tip by
-[mika](http://grml.org/team/)\]
+[grml-debootstrap](https://grml.org/grml-debootstrap/). \[Tip by
+[mika](https://grml.org/team/)\]
 
 ## grml as AFS client
 
@@ -98,12 +98,12 @@ ide-devices via kerneloption ide?=noprobe. Usage example:
 
 grml ide0=noprobe ide2=noprobe ide3=noprobe ide4=noprobe ide5=noprobe
 
-\[Tip by [mika](http://grml.org/team/)\]
+\[Tip by [mika](https://grml.org/team/)\]
 
 ## Boot grml without CD
 
 Besides the possibilities to boot grml from CD, USB/Firewire device or
-via network using [grml-terminalserver](http://grml.org/terminalserver/)
+via network using [grml-terminalserver](https://grml.org/terminalserver/)
 you can boot a grml-ISO from your harddisk as well.
 
 \* Copy the grml-ISO to a partition on your harddisk (e.g. hda5):
@@ -139,14 +139,14 @@ to /boot/grml/.
 
 \* That's it. Reboot and pick Grml from the bootloader.
 
-\[Tip by boulhian and [mika](http://grml.org/team/)\]
+\[Tip by boulhian and [mika](https://grml.org/team/)\]
 
 ## Reinstall all packages
 
 For example on the heavily stripped down grml-small it might be useful
 to reinstall all (already installed) packages. Just start aptitude, get
 the cursor over the "Installed Packages" category and press Shift-L and
-run update/upgrade afterwards. \[Tip by [mika](http://grml.org/team/)\]
+run update/upgrade afterwards. \[Tip by [mika](https://grml.org/team/)\]
 
 ## System recovery
 
@@ -155,28 +155,28 @@ is an improved version of dd which 'tries to read and if it fails it
 will go on with the next sectors, where tools like dd will fail.'
 (manpage of ddrescue). Use this tool if a filesystem/partition is quite
 broken and you want to restore some data anyway. \[Tip by
-[mika](http://grml.org/team/)\]
+[mika](https://grml.org/team/)\]
 
 **NTFS:** problems with an NTFS partition? Take a look at the packages
 salvage-ntfs and scrounge-ntfs. If you want to **resize** a
 NTFS-partition use ntfsresize (part of ntfsprogs). \[Tip by
-[mika](http://grml.org/team/)\]
+[mika](https://grml.org/team/)\]
 
 ## Texttools
 
 **mutt**/**mutt-ng**: You don't know how to configure the console
 mailclient? Just run grml-mutt/grml-muttng! \[Tip by
-[mika](http://grml.org/team/)\]
+[mika](https://grml.org/team/)\]
 
 **slrn**: You don't know how to configure the console newsreader? Just
-run grml-slrn! \[Tip by [mika](http://grml.org/team/)\]
+run grml-slrn! \[Tip by [mika](https://grml.org/team/)\]
 
 ## Sysadmin
 
 **grml-hwinfo**: Run grml-hwinfo to collect hardware-information. You
 will get a file info.tar.bz2 which contains all relevant files. Run
 grml-hwinfo as user root (or via 'sudo grml-hwinfo') to get even more
-information. \[Tip by [mika](http://grml.org/team/)\]
+information. \[Tip by [mika](https://grml.org/team/)\]
 
 ## Hauppauge PVR150/250/350/500
 
@@ -270,7 +270,7 @@ www.ivtvdriver.org
 - transcode
 - w32codecs + libdvdcss / libdvdcss2
 
-\[Tip by [mika](http://grml.org/team/)\]
+\[Tip by [mika](https://grml.org/team/)\]
 
 ## How to add your own files to a second session on a grml cd
 
@@ -294,7 +294,7 @@ space left on the cd.
         e.g.: "cdrecord dev=4,0,0 -v -multi -tao 2nd_session.iso
       * Boot from your new personalized grml cd.
 
-\[Tip by [jimmy](http://grml.org/team/)\]
+\[Tip by [jimmy](https://grml.org/team/)\]
 
 If both sessions contain identical paths, the file from the second
 session takes precedence. This does not hold for files that are needed
@@ -334,7 +334,7 @@ other end to do something with it.
   null" does tell mplayer to not display video at all which makes it
   faster to encode.
 
-\[Tip by [Matthias Kopfermann](http://grml.org/team/)\]
+\[Tip by [Matthias Kopfermann](https://grml.org/team/)\]
 
 ## How to make a fully automatic rescue disk with fixed configuration
 

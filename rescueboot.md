@@ -2,7 +2,7 @@
 
 ## Preface
 
-The [Grml](http://grml.org/) rescue system supports booting the Grml ISO
+The [Grml](https://grml.org/) rescue system supports booting the Grml ISO
 from a hard disk. This provides a decent way to have a Grml ISO in
 /boot/grml/ on your hard disk and as long as the hard disk and its GRUB
 boot loader is working you can boot the Grml rescue system without
@@ -38,7 +38,7 @@ should set up grml-rescueboot for you:
 
 Note: we'd love to see grml-rescueboot being available outside of Debian
 and Ubuntu as well, if you're interested in providing RPMs, ebuilds,
-arch packages,... please [let us know](http://grml.org/contact/)!
+arch packages,... please [let us know](https://grml.org/contact/)!
 
 ## Setup of grml-rescueboot
 
@@ -67,7 +67,7 @@ simple as running:
 Are using your own hand-crafted GRUB configuration with a Grml ISO which
 used to work until and including Grml release 2011.05 but fails with
 2011.12 and later ISOs? If so then very probably the
-[live-media-path=... bootoption](http://grml.org/cheatcodes/) is missing
+[live-media-path=... bootoption](https://grml.org/cheatcodes/) is missing
 in the *linux* GRUB command line of your Grml ISO boot entry.
 
 Please consider using grml-rescueboot instead. It does all the magic for
@@ -78,7 +78,7 @@ allowing to use the bootoptions as required by the according Grml ISO
 and therefore not breaking backwards compatibility.
 
 If you really can't use grml-rescueboot for whatever reason (please
-[talk to us then](http://grml.org/contact/)!) have a look at the
+[talk to us then](https://grml.org/contact/)!) have a look at the
 following configuration examples.
 
 ## Configuration references
@@ -154,4 +154,4 @@ entries. Also be aware that the "insmod", "set root=..." and "search
      * toram=filename.squashfs: copy only the specified file to RAM and run from there (example: toram=grml64-small.squashfs)
 
 For further bootoptions and related documentation please visit
-<http://grml.org/cheatcodes/>
+<https://grml.org/cheatcodes/>

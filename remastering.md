@@ -3,7 +3,7 @@
 ## Full Remaster
 
 This is the recommended way, using
-[grml-live](http://grml.org/grml-live/). This process is a full rebuild,
+[grml-live](https://grml.org/grml-live/). This process is a full rebuild,
 building a completely new squashfs. It gives you full control about the
 result, including removing and adding packages, configuration etc.
 
@@ -24,7 +24,7 @@ later version should work as well.
 
     $ gpg --verify grml64_2011.12.iso.sha1.asc
 
-- Install [grml-live](http://grml.org/grml-live/) from the [Grml.org
+- Install [grml-live](https://grml.org/grml-live/) from the [Grml.org
   repositories.](http://deb.grml.org/)
 
 <!-- -->
@@ -61,7 +61,7 @@ recipies that were used to build the image inside the iso in \*insert
 path here\*
 
 If you have trouble using these instructions, please join our [IRC
-support channel](http://grml.org/irc/).
+support channel](https://grml.org/irc/).
 
 ## Remaster "light" with unchanged squashfs
 

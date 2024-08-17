@@ -56,7 +56,7 @@ apt-howto](http://www.debian.org/doc/manuals/apt-howto/ch-apt-get.en.html).
 
 ## Using the grml-repository
 
-See [grml.org/files/](http://grml.org/files/) for instructions how to
+See [grml.org/files/](https://grml.org/files/) for instructions how to
 use the grml-repository. You can use the grml-repos even if you don't
 use a grml-system but any other Debian system. With introduction of
 [apt-0.6](http://www.debian.org/doc/manuals/securing-debian-howto/ch7.en.html#s-apt-0.6)

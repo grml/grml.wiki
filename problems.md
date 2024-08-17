@@ -40,7 +40,7 @@ be present for live-installation, otherwise you might run into a freeze.
 ### Booting fails with 'mount: Mounting /cdrom/GRML/GRML on /GRML failed: Invalid argument'
 
 - Make sure that the downloaded ISO is ok: compare md5sum of ISO with
-  the one provided [online](http://grml.org/download/)
+  the one provided [online](https://grml.org/download/)
 - Make sure the CD-R/CD-RW is ok: sometimes there are problems with
   CD-RWs (this does not have to do with grml but hardware), check it via
   booting with 'grml testcd' and/or burn the ISO to a CD-R.

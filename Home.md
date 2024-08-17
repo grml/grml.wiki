@@ -1,8 +1,8 @@
 ![Grml logo](https://grml.org/img/logo.png)
 
 # Release specific information
-* [Known Bugs](http://grml.org/bugs/known/)
-* [How to report bugs](http://grml.org/bugs/)
+* [Known Bugs](https://grml.org/bugs/known/)
+* [How to report bugs](https://grml.org/bugs/)
 
 # Grml Documentation
 

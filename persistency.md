@@ -56,7 +56,7 @@ persistence mode by default:
     # grml2usb --bootoptions="persistence" grml64-full_2013.09.iso /dev/sdX1
 
 For further information regarding grml2usb have a look at the [grml2usb
-manpage](http://grml.org/grml2usb/) and our documentation about
+manpage](https://grml.org/grml2usb/) and our documentation about
 [installing Grml onto a USB stick](usb).
 
 Create a persistence.conf on your persistence partition with the
@@ -91,7 +91,7 @@ Grml generates /etc/network/interfaces in the boot sequence.
 If you want to preserve your changes in the /etc/network/interfaces in
 persistence mode then boot Grml with the "nonetworking" boot-option.
 
-Have a look at [grml-cheatcodes.txt](http://grml.org/cheatcodes) for
+Have a look at [grml-cheatcodes.txt](https://grml.org/cheatcodes) for
 additional boot-options.
 
 ### Bugs

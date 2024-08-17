@@ -22,7 +22,7 @@ device:
 procedures automatically with one single command line for you (except
 for the device partitioning of course)! Make sure you have a recent
 version of the grml2usb Debian package installed. Check out
-[grml.org/grml2usb/](http://grml.org/grml2usb/) or the grml2usb manpage
+[grml.org/grml2usb/](https://grml.org/grml2usb/) or the grml2usb manpage
 for details.
 
 Note: starting with grml2usb version 0.9.2 it's not a shellscript

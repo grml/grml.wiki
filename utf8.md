@@ -122,7 +122,7 @@ and work around problematic software via something like:
     isutfenv && [ -n "$LANG" ] && alias mrxvt="LANG=${LANG/(#b)(*)[.@]*/$match[1].iso885915} luit mrxvt"
 
 Some further snippets from [grml's zsh
-configuration](http://grml.org/zsh/):
+configuration](https://grml.org/zsh/):
 
       alias term2iso="echo 'Setting terminal to iso mode' ; echo -e '^[%@'"
       alias term2utf="echo 'Setting terminal to utf-8 mode'; echo -e '^[%G'"
