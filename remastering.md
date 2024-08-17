@@ -120,19 +120,3 @@ and graphical consoles. \<TAB\> will give you the (long) list of
 available options. Typing "serial" will fire up a grml with the serial
 console as system console, giving you all boot output and finally a grml
 root shell on the serial console.
-
-# Remastering old Grml versions
-
-grml versions older than 2011.12 must be remastered using
-release-chroots, and you **must** use the grml-live version matching the
-release (a newer version of grml-live is supposed to work as well
-though).
-
-grml-live will **not work** for remastering versions of Grml older than
-2008. For help have a look at [remastering-old](remastering-old) wiki
-page.
-
-For another guide (German) to remaster grml (2010.12) take a look at
-[Notes on remastering
-Grml](http://gott-gehabt.de/800_wer_wir_sind/thomas/Homepage/Computer/grml/index.html)
-(Thanks thkoehler).
