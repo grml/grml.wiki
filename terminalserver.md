@@ -27,7 +27,7 @@ provide Grml inside your PXE infrastructure.
     files
   - NFS server - give access to the Grml files over the network
 - grml.iso image of the Grml version you want to use.
-- [grml_netboot_package](terminalserver#grml_netboot_packages)
+- [grml_netboot_package](terminalserver#grml-netboot-packages)
   that matches your Grml version. This contains the low-level boot files
   and must be the same version as the Grml you use.
 
