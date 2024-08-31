@@ -30,7 +30,7 @@ leave the rest on USB/CD.
 Most importantly, it'll be much faster. Suppose your stacked live system
 is layered like the following:
 
-1.   All console tools
+1.  All console tools
 2.  Xorg + lightweight window manager + essential X tools like gparted
 3.  Heavy weight desktop system (Gnome/Kde)
 4.  Occasionally used applications (KOffice/Latex)
@@ -77,53 +77,72 @@ grml-medium, which is build on top of grml-small as the example.
     system, of which /grml/grml-layers/grml-work is the RW working
     branch. In this aufs file system, if a file is not available in
     grml-full, aufs looks in grml-medium, else in grml-small.
+
+```
           mkdir -p /grml/grml-live/grml_chroot/ /grml/grml-layers/{grml-full,grml-medium,grml-small,grml-work}
           mount -t aufs -o br=/grml/grml-layers/grml-work=rw:/grml/grml-layers/grml-full=ro+wh:/grml/grml-layers/grml-medium=ro+wh:/grml/grml-layers/grml-small none /grml/grml-live/grml_chroot/
+```
+
 2.  Use grml-live to build the first layer.
+```
           CLASSES='GRMLBASE,GRML_SMALL,RELEASE,AMD64'
           ARCH=amd64
           grml-live -a $ARCH -c $CLASSES . . .
+```
 3.  Now the first layer, grml-small, is available under
     /grml/grml-live/grml_chroot/, which is the mount point of the aufs
     file system. We need to move the content from RW layer to the lower
     /grml/grml-layers/grml-small layer. Note that the final umount and
     mount is recommended after the move, because the inode number may be
     changed.
+```
           mv /grml/grml-layers/grml-work/* /grml/grml-layers/grml-small
           # or
           rsync --exclude=lost+found -aHSx --devices --specials --remove-source-files --exclude=/.wh..wh.* /grml/grml-layers/grml-work/ /grml/grml-layers/grml-small/
           umount /grml/grml-live/grml_chroot/
           !mount
+```
 4.  Install the next layer. This time grml-debootstrap is used instead,
     to install all grml-medium packages on top of the current chroot
     system.
+```
           grml-debootstrap --verbose --nodebootstrap --target /grml/grml-live/grml_chroot/ --release sid --arch amd64 --packages=/path/to/pkg.lst . . . 
+```
 5.  Now grml-medium is available under /grml/grml-live/grml_chroot/.
     Again, we need to move and reflect all modifications from upper to
     lower layer. This time is to grml-medium:
+```
           rsync --exclude=lost+found -aHSx --devices --specials --remove-source-files --exclude=/.wh..wh.* /grml/grml-layers/grml-work/ /grml/grml-layers/grml-medium/
           umount /grml/grml-live/grml_chroot/
           !mount
+```
 6.  Repeat step 4 and 5 to finish grml-full.
 7.  Create squashfs filesystem
+```
           ln -s grml.squashfs /grml/grml-live/grml_cd/live/grml_small.squashfs
           mksquashfs-lzma /grml/grml-layers/grml-medium /grml/grml-live/grml_cd/live/grml_medium.squashfs -b 256k -lzma -e boot
           mksquashfs-lzma /grml/grml-layers/grml-full /grml/grml-live/grml_cd/live/grml_full.squashfs -b 256k -lzma -e boot
+```
 8.  Create stacked squashfs filesystem. I'm using grml-full as an
     example. Under /grml_cd/live/, create a file, say grml-full.module,
     in which contains:
+```
           grml_small.squashfs
           grml_medium.squashfs
           grml_full.squashfs
+```
 9.  Make it bootable. I'm using grub as an example. In the kernel line,
     use the following. Note the grml-full is the file you just named
     without the .module extension.
+```
           kernel ... live-media-path=/live module=grml-full
+```
 10. Rebuild CD. To rebuild CD, just remove/rename the generated iso file
     (otherwise, you will get "Skipping stage 'iso build'"), then us the
     same grml-live command line that you use to build the first layer
     CD, grml-live will skip all steps (which is exactly what we want)
     and generate a bootable CD with the newly added squashfs modules.:
+```
         Is this ok for you? [y/N] y
 
          * Logging actions to logfile /var/log/grml-live.log
@@ -149,6 +168,7 @@ grml-medium, which is build on top of grml-small as the example.
         using sectors of 2^9 = 512 bytes                                         [ ok ]
          * Finished execution of stage 'iso build'                               [ ok ]
          * Successfully finished execution of grml-live [Tue Aug  3 15:37:46 EDT 2010 - running 21 seconds]                                                      [ ok ]
+```
 11. Put it on USB or burn it to CD and test it. That's it.
 
 ## Note
@@ -168,6 +188,7 @@ grml-medium, which is build on top of grml-small as the example.
     or simply chroot. Moreover,
     [ideally](http://bts.grml.org/grml/issue890) you can use grml-live
     as well
+```
         % grml-live -c $CLASSES -u -q -n
         . . . 
           Executing UPDATE instead of fresh installation.
@@ -178,6 +199,7 @@ grml-medium, which is build on top of grml-small as the example.
     - -q: Build the release without (re-)creating the squashfs
       compressed file using mksquashfs.
     - -n: Skip creation of the ISO file.
+```
 4.  About moving all modifications from upper down to lower layers, [the
     official
     way](http://article.gmane.org/gmane.linux.file-systems.aufs.user/2829)
@@ -197,6 +219,7 @@ grml-medium, which is build on top of grml-small as the example.
 6.  More on multi-squashfs modules booting, Here is my settings (note
     that I use grub to boot CD, screenshot @
     <http://bts.grml.org/grml/file306/screenshot.png>), FYI:
+```
         $ cat grml_cd/boot/grub/menu.lst
         . . . 
         # define entries:
@@ -220,12 +243,14 @@ grml-medium, which is build on top of grml-small as the example.
         $ cat grml_cd/live/2desk.module
         depen64_1live.squashfs
         depen64_2desk.squashfs
+```
 
 ## Troubleshooting
 
 1.  If you are unsure if your aufs stacked framework works or not, try
     the following. If you get similar results, then your aufs is working
     fine.
+```
           aptitude install aufs-tools
 
           cd /dev/shm
@@ -236,3 +261,4 @@ grml-medium, which is build on top of grml-small as the example.
 
           % mount -v -o remount,prepend:aufs/day1,mod:aufs/day0=ro,del:aufs/day0 aufs/u
           none on /dev/shm/aufs/u type aufs (rw,si=7be60552a6e3e8d3,xino=/dev/shm/aufs/day0/.aufs.xino,br:/dev/shm/aufs/day1=rw:/dev/shm/aufs/base=ro)
+```
