@@ -12,7 +12,7 @@ synthesizer, do the following:
 hear the CD drive of your computer being accessed for a second or two.
 When the CD stops spinning, the grml splash screen appears and a single
 beep will sound. This splash screen is very bright and if you have any
-light perception, you should be able to see it. If the splash sscreen
+light perception, you should be able to see it. If the splash screen
 does not appear, the BIOS of your machine may not be configured to boot
 from the CD drive. You will probably need sighted assistance to fix
 that.
@@ -28,7 +28,7 @@ grml.
 hear the CD drive of your computer being accessed for a second or two.
 When the CD stops spinning, the grml splash screen appears and a single
 beep will sound. This splash screen is very bright and if you have any
-light perception, you should be able to see it. If the splash sscreen
+light perception, you should be able to see it. If the splash screen
 does not appear, the BIOS of your machine may not be configured to boot
 from the CD drive. You will probably need sighted assistance to fix
 that.
@@ -49,7 +49,7 @@ the following:
 hear the CD drive of your computer being accessed for a second or two.
 When the CD stops spinning, the grml splash screen appears and a single
 beep will sound. This splash screen is very bright and if you have any
-light perception, you should be able to see it. If the splash sscreen
+light perception, you should be able to see it. If the splash screen
 does not appear, the BIOS of your machine may not be configured to boot
 from the CD drive. You will probably need sighted assistance to fix
 that.
@@ -71,7 +71,7 @@ your machine, you can still access it with grml via ssh.
 hear the CD drive of your computer being accessed for a second or two.
 When the CD stops spinning, the grml splash screen appears and a single
 beep will sound. This splash screen is very bright and if you have any
-light perception, you should be able to see it. If the splash sscreen
+light perception, you should be able to see it. If the splash screen
 does not appear, the BIOS of your machine may not be configured to boot
 from the CD drive. You will probably need sighted assistance to fix
 that.
