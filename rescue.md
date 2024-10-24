@@ -41,8 +41,7 @@
 
 ### NTFS
 
-- ntfsprogs: tools for doing neat things in NTFS partitions from Linux
-- salvage-ntfs: free NTFS data recovery tools
+- ntfs-3g: tools for doing neat things in NTFS partitions from Linux
 - scrounge-ntfs: data recovery program for NTFS file systems
 - ntfsresize: resize ntfs partitions
 - chntpw: list users (-l), reset password of a given user (-u), etc
