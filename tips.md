@@ -3,7 +3,7 @@
 You have a tip you think might be useful for other grml-users? Please
 document it! **Don't forget to add your contact information so we can
 contact you if we think your tip might be useful for integration into
-official documents!** Sonu 09255164555
+official documents!** 
 
 ## grml-tips
 
