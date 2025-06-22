@@ -58,33 +58,7 @@ apt-howto](http://www.debian.org/doc/manuals/apt-howto/ch-apt-get.en.html).
 
 See [grml.org/files/](https://grml.org/files/) for instructions how to
 use the grml-repository. You can use the grml-repos even if you don't
-use a grml-system but any other Debian system. With introduction of
-[apt-0.6](https://www.debian.org/doc/manuals/securing-debian-manual/deb-pack-sign.en.html#apt-0.6)
-it's possible to check integrity of the packages. The following warnings
-will disappear then:
-
-    W: GPG error: http://deb.grml.org grml-stable Release:
-    The following signatures couldn't be verified because the public key is not available: NO_PUBKEY F61E2E7CECDEA787
-    WARNING: The following packages cannot be authenticated!
-
-For the grml-repository just run:
-
-    apt-get --allow-unauthenticated install grml-debian-keyring
-
-or:
-
-    gpg --keyserver subkeys.pgp.net --recv-keys F61E2E7CECDEA787
-    gpg --export F61E2E7CECDEA787 > /etc/apt/grml.key
-    apt-key add /etc/apt/grml.key
-
-Or if you do not want to store the key in a file:
-
-    gpg --keyserver subkeys.pgp.net --recv-keys F61E2E7CECDEA787
-    gpg --export F61E2E7CECDEA787 | apt-key add -
-
-Or even simpler, in one line:
-
-    apt-key adv --keyserver subkeys.pgp.net --recv-keys F61E2E7CECDEA787
+use a grml-system but any other Debian system.
 
 ## Links/Resources
 
