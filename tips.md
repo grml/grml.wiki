@@ -1,15 +1,12 @@
 # Tips and Tricks
 
 You have a tip you think might be useful for other grml-users? Please
-document it! **Don't forget to add your contact information so we can
-contact you if we think your tip might be useful for integration into
-official documents!** 
+document it!
 
 ## grml-tips
 
-Starting with grml 0.6 and grml-small 0.2 a script named 'grml-tips' is
-available on the live-CD. Just run 'grml-tips $KEYWORD' to get tips,
-tricks and useful hints on $KEYWORD.
+The Live ISO provides a tool called `grml-tips`.
+Just run `grml-tips $KEYWORD` to get tips, tricks and useful hints on $KEYWORD.
 
 ## Switch language/keyboard
 
@@ -74,12 +71,6 @@ aklog -d -cell cell.name.tld -k KRB5.REALM.TLD
 
 Is the correct term for aklog to obtain a valid OpenAFS-token after
 obtaining a valid krb5-ticket.
-
-Notice: grml 0.7 ships the openafs kernel module named libafs as used by
-upstream (reason: Debian kernel source package wasn't useable for kernel
-2.6.16 at time of release). A symlink lets you use 'modprobe openafs' as
-well as 'modprobe libafs', but the kernel module registers itself as
-'libafs' so you have to run 'rmmod libafs' to remove it.
 
 ## grml and vmware
 
@@ -172,15 +163,6 @@ salvage-ntfs and scrounge-ntfs. If you want to **resize** a
 NTFS-partition use ntfsresize (part of ntfsprogs). \[Tip by
 [mika](https://grml.org/team/)\]
 
-## Texttools
-
-**mutt**/**mutt-ng**: You don't know how to configure the console
-mailclient? Just run grml-mutt/grml-muttng! \[Tip by
-[mika](https://grml.org/team/)\]
-
-**slrn**: You don't know how to configure the console newsreader? Just
-run grml-slrn! \[Tip by [mika](https://grml.org/team/)\]
-
 ## Sysadmin
 
 **grml-hwinfo**: Run grml-hwinfo to collect hardware-information. You
@@ -252,64 +234,27 @@ www.ivtvdriver.org
 
 \[Tip by Christian Scheucher\] \[Updated by Spida\]
 
-## Packages which might be useful on a harddisk installation
-
-- cppunit
-- doc-linux-html + doc-linux-nonfree-html
-- dpkg-www + dwww
-- dvdrip
-- emacs-goodies-el
-- foomatic-db + foomatic-db-engine foomatic-filers python-foomatic +
-  foomatic-filters-ppds + foomatic-db-hpijs + foomatic-gui
-- gimp + gimp-help-de + grokking-the-gimp + libgimp-perl + libgtk2-perl
-- gnus-bonus-el
-- graphviz
-- gxine
-- heartbeat
-- libaudiofile-dev libxpm-dev libglib2.0-dev libssl-dev
-- lmodern
-- lsh-client lsh-server
-- luma
-- manpages-posix-dev
-- mew
-- msttcorefonts
-- [monotone](https://www.monotone.ca)
-- openswan
-- oprofile
-- osirisd + osirismd
-- php4-cli
-- printconf
-- samhain
-- spikeproxy
-- svk
-- svn-arch-mirror
-- systemimager-...
-- transcode
-- w32codecs + libdvdcss / libdvdcss2
-
-\[Tip by [mika](https://grml.org/team/)\]
-
 ## How to add your own files to a second session on a grml cd
 
 This is only useful with grml-small since it's the only flavor which has
 space left on the cd.
 
-      * Get the grml iso 
-        e.g.: "wget http://mirror.inode.at/data/grml/grml_small_0.2.iso"
-      * Burn the first session
-        e.g.: "cdrecord dev=4,0,0 -v -multi -tao grml_small_0.2.iso"
-      * Create a directory to store your files
-        e.g.: "mkdir mydata"
-        (This directory will be located in /cdrom after burning the second session.)
-      * Add all your files you want to have on the cd
-        e.g.: "cp -r /home/jimmy/.ssh mydata/"
-        "mkdir mydata/files"
-        "cp /home/jimmy/files/*.txt mydata/files/"
-      * Create the second sessions containing theses files
-        e.g.: "mkisofs -M grml_small_0.2.iso -C `cdrecord -msinfo dev=4,0,0` -R -o 2nd_session.iso mydata"
-      * Append the second session to the cd
-        e.g.: "cdrecord dev=4,0,0 -v -multi -tao 2nd_session.iso
-      * Boot from your new personalized grml cd.
+* Get the grml iso
+  e.g.: "wget http://mirror.inode.at/data/grml/grml_small_0.2.iso"
+* Burn the first session
+  e.g.: "cdrecord dev=4,0,0 -v -multi -tao grml_small_0.2.iso"
+* Create a directory to store your files
+  e.g.: "mkdir mydata"
+  (This directory will be located in /cdrom after burning the second session.)
+* Add all your files you want to have on the cd
+  e.g.: "cp -r /home/jimmy/.ssh mydata/"
+  "mkdir mydata/files"
+  "cp /home/jimmy/files/*.txt mydata/files/"
+* Create the second sessions containing theses files
+  e.g.: "mkisofs -M grml_small_0.2.iso -C `cdrecord -msinfo dev=4,0,0` -R -o 2nd_session.iso mydata"
+* Append the second session to the cd
+  e.g.: "cdrecord dev=4,0,0 -v -multi -tao 2nd_session.iso
+* Boot from your new personalized grml cd.
 
 \[Tip by [jimmy](https://grml.org/team/)\]
 
@@ -452,7 +397,7 @@ To use apt-cacher on the router itself, you add this to your
 Acquire::http::Proxy "http://localhost:3142/";
 ```
 
-## Remastering grml with out-of-tree NIC drivers and zfsonlinux
+## Remastering grml with out-of-tree NIC drivers
 
 Some Intel network cards have out-of-tree drivers at
 <http://sourceforge.net/projects/e1000/> which often support recent NICs
@@ -463,7 +408,7 @@ you have a box that's affected, running (especially netbooting) grml on
 it is a pain.
 
 This tip explains how to create your custom grml iso that includes these
-NIC drivers (with zfsonlinux thrown in as a bonus).
+NIC drivers.
 
 1\. grab some tarballs from <http://sourceforge.net/projects/e1000/>,
 e.g.:
@@ -546,8 +491,7 @@ different mechanism to inject the .debs into the grml build.
 
 5\. Install grml-live.
 
-5.1. Create a new FAI "class" called e.g. EXTRANIC (and one called
-ZFSONLINUX, if you want). This involves creating the following files:
+5.1. Create a new FAI "class" called e.g. EXTRANIC. This involves creating the following files:
 
 /etc/grml/fai/config/hooks/instsoft.EXTRANIC (mode 755):
 
@@ -595,18 +539,6 @@ r8168-dkms
 (Some of these are from stock Debian; the first four are the ones I
 built in step 3.)
 
-Optional: /etc/grml/fai/config/package_config/ZFSONLINUX:
-
-```
-spl-dkms
-zfs-dkms
-zfsutils
-libnvpair1
-libzfs1
-libzpool1
-libuutil1
-```
-
 /etc/grml/fai/config/files/etc/apt/sources.list.d/myrepo.list/EXTRANIC:
 
 (Contains the deb <http://>... line for your repository.)
@@ -616,13 +548,6 @@ libuutil1
 (Contains the public key of the repository signing key; I'm not sure
 this is really the correct way of injecting it in the build process.)
 
-Optional: also create a ZFSONLINUX.asc with the zfsonlinux signing key
-inside. As of 2013-10, you can obtain it by running
-
-```
-gpg --keyserver subkeys.pgp.net --recv-keys 9A55B33CA71C1E00
-gpg --armor --export 9A55B33CA71C1E00 >/etc/grml/fai/config/package_config/ZFSONLINUX.asc
-```
 
 6\. Configure grml-live. In /etc/grml/grml-live.local, I have:
 
@@ -631,11 +556,11 @@ OUTPUT=/tmp/grml/grml-live
 SUITE="sid"
 FAI_DEBOOTSTRAP="sid http://cdn.debian.net/debian"
 VERSION=$(date +%F)
-RELEASENAME="grml64-extranic+zfs"
-GRML_NAME="grml64-extranic+zfs"
-HOSTNAME="grml-extranic+zfs"
+RELEASENAME="grml64-extranic"
+GRML_NAME="grml64-extranic"
+HOSTNAME="grml-extranic"
 ARCH="amd64"
-DISTRI_NAME="grml-extranic+zfs"
+DISTRI_NAME="grml-extranic"
 NO_ADDONS_BSD4GRML='1'
 EXIT_ON_MISSING_PACKAGES='1'
 DEFAULT_BOOTOPTIONS="ssh=sekrit" # Be sure you understand what this does before using it
@@ -648,10 +573,8 @@ echo 'y\nn\ny\ny'\
     | env -u TMPDIR -u TMP \
     nice -n 20 \
     grml-live -A -u -e /path/to/grml64-full_sid_20131001.iso \
-    -c DEBORPHAN,GRMLBASE,GRML_FULL,RELEASE,AMD64,IGNORE,EXTRANIC,ZFSONLINUX
+    -c DEBORPHAN,GRMLBASE,GRML_FULL,RELEASE,AMD64,IGNORE,EXTRANIC
 ```
-
-(Obviously omit ",ZFSONLINUX" if you don't want it.)
 
 The resulting image is larger than regular grml as it includes
 build-essential and its dependencies; if that's a problem, I suppose you
