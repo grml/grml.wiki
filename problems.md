@@ -5,7 +5,7 @@
 ### 'apt-get install foo' seems to freeze after a while
 
 It seems you are running out of RAM - see 'free' while running
-'apt-get...'. UnionFS and the debian packetmanagement require some more
+'apt-get...'. UnionFS and the debian packet management require some more
 RAM for the ramdisk. Some tests showed that at least 164 MB RAM should
 be present for live-installation, otherwise you might run into a freeze.
 
@@ -249,5 +249,5 @@ The solution was to edit the settings in '/etc/default/acpi-support'.
 When I start the image with "/usr/bin/qemu -cdrom
 /mnt/E/download/grml_2011.05.iso -boot d -net nic -net
 tap,ifname=tap0,script=no,downscript=no -k de -m 512" and configure the
-network to use 19.2.168.0.10 as a static ip and 192.168.0.254 as a
+network to use 192.168.0.10 as a static ip and 192.168.0.254 as a
 nameserver, than the later entry is sometimes not written into the file.

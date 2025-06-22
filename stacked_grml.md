@@ -204,11 +204,11 @@ grml-medium, which is build on top of grml-small as the example.
     official
     way](http://article.gmane.org/gmane.linux.file-systems.aufs.user/2829)
     is to use
-    [aubrsync](http://aufs.sourceforge.net/aufs2/brsync/README.txt), but
+    [aufs-brsync](http://aufs.sourceforge.net/aufs2/brsync/README.txt), but
     I personally think it is dangerous to do so because [you may loose
     data if you do it
     again](http://thread.gmane.org/gmane.linux.file-systems.aufs.user/2821/focus=2837).
-    Of cause this is only my personal view and the author of aufs
+    Of course this is only my personal view and the author of aufs
     strongly disagrees with me. YMMW. Since iterations of trial runs is
     inevitable to me, I opt for the plain rsync approach instead, which
     works just fine for me.

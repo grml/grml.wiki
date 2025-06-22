@@ -15,7 +15,7 @@ Tools and notes on using Grml as a rescue system, i.e. to rescue another Linux s
 - testdisk: Partition scanner and disk recovery tool
 - gpart: Guess PC disk partition table, find lost partitions
 - autopsy:(frontend to the sleuth kit) finds deleted and existing data
-  on alocated and unallocated space on virtually every filesystem.
+  on allocated and unallocated space on virtually every filesystem.
 
 ### ext2/ext3/ext4
 

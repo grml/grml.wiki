@@ -162,7 +162,7 @@
 
     # Functions:
     #   I've seen that some of these functions are doubling the features of others.
-    #   Also, I'm not completely conviced all of these functions are too useful.
+    #   Also, I'm not completely convinced all of these functions are too useful.
     #   If you're unsure about any of the functions after reading their code,
     #   contact us via email at the address mentioned on top of this page.
 

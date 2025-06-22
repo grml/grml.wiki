@@ -229,7 +229,7 @@ You can use ptune to change the channel.
 # ptune --freqtable pal-europe --tuner-num 0 --input /dev/video0 --channel SE1
 ```
 
-Even more informnation is in the wiki on the Homepage of ivtv at
+Even more information is in the wiki on the Homepage of ivtv at
 www.ivtvdriver.org
 
 \[Tip by Christian Scheucher\] \[Updated by Spida\]

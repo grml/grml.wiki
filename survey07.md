@@ -40,8 +40,8 @@ stable releases and not when **announcing** a new release has been
 chosen intentionally so we reach especially users interested in grml's
 development. The survey has been done by mail even though the work for
 people giving feedback as well as evaluating the results might be higher
-because we assume the results are of higher qualitiy due to the nature
-of mail vs. web formulars.
+because we assume the results are of higher quality due to the nature
+of mail vs. web forms.
 
 ## Getting started
 
@@ -108,7 +108,7 @@ like 'denglish'.
 for a distribution with a specific target audience. Many people stumbled
 upon grml when searching for an emergency/rescue CD or they found a tip
 in a forum. Mika's advertisement on linuxdays, linux/security user
-groups is quite effienct too. :) The appropriate news websites/portals
+groups is quite efficient too. :) The appropriate news websites/portals
 like heise, prolinux and symlink are important as well, let's see what
 happens if we get slashdotted. :)
 
@@ -189,10 +189,10 @@ attraction.
 one grml version.
 
 **Conclusion**: we have a good number of
-<https://grml.org/beta-tester/betatesters> and people definitely prefer
+<https://grml.org/beta-tester/beta testers> and people definitely prefer
 the latest stable release. On the other side we have many users who use
 several flavours and different version at the same time. The backwards
-compability seems to be at a good level as several people still use
+compatibility seems to be at a good level as several people still use
 pretty old grml versions and some of them update the system only partly
 (stay with grml packages up2date).
 

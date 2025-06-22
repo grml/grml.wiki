@@ -31,7 +31,7 @@ Make sure that your login shell sources the file so the configuration is availab
 ### Debian packages
 
 - console-setup: Setup the font and the keyboard on the console
-- dynafont: Module for konwert package which loads UTF-8 fonts
+- dynafont: Module for konvert package which loads UTF-8 fonts
   dynamically
 - xutils: provides /usr/bin/luit (a filter that can be run between an
   arbitrary application and a UTF-8 terminal emulator)

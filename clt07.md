@@ -9,7 +9,7 @@ Siehe auch [grml_clt07](grml_clt07).
 
 ### Todo
 
-- Testen, Testen, Testen,.... (von grml 0.9-3)
+- Testen, Testen, Testen.... (von grml 0.9-3)
 - CLT07-Wallpaper
 
 ## Develmeeting

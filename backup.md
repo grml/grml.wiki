@@ -13,7 +13,7 @@ system with the following features:
   lacking documentation)
 - simple restore (fast and easy to use)
 - filesystem independent (do not depend on XFS, ext3,... specifics)
-- efficient diskusage (do not require 100% of original data for each
+- efficient disk usage (do not require 100% of original data for each
   backup)
 
 ### Nice to have features
@@ -79,5 +79,5 @@ system with the following features:
 
 | Tool | efficient Storage/Diskusage | Bandwidth | Encryption | Compression | Bitkeep-Secure | add. Notes |
 |----|----|----|----|----|----|----|
-| duplicity | \+ | \+ | symmetric and asymetric | \+ | unknown | \- |
+| duplicity | \+ | \+ | symmetric and asymmetric | \+ | unknown | \- |
 | \- | \- | \- | \- | \- | \- | \- |

@@ -18,7 +18,7 @@ providing a perfect development suite and platform for students.
 - ex: The Traditional Vi
 
 Of course some other useful tools like exuberant-ctags, cbrowser,
-cscope, doxygen, indent, diff/diffstat, dirdiff, graphviz, patch, rdiskk
+cscope, doxygen, indent, diff/diffstat, dirdiff, graphviz, patch, rdisk
 and wdiff are also available.
 
 ### compiling stuff on grml

@@ -49,7 +49,7 @@ If your bios files are \>1.2MB you should choose the usb ;).
 # qemu -boot a -fda balder10.img -hda /dev/external
 ```
 
-##### Depending on your stick (bootable, allready formated)
+##### Depending on your stick (bootable, already formatted)
 
 - fdisk c:
 - format c:
@@ -62,5 +62,5 @@ If your bios files are \>1.2MB you should choose the usb ;).
 - Download the IB bios files for DOS (also called integrators files for
   older bios versions)
 - unzip the .exe file you downloaded (it's an archive)
-- For newer biose you get a few files beside an SW.EXE
+- For newer BIOSes you get a few files beside an SW.EXE
 - unzip SW.EXE and copy it's contents to your bootable FreeDOS.

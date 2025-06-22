@@ -18,7 +18,7 @@ The following Debian packages are shipped with grml out-of-the-box:
 - pperl: Make Perl scripts persistent in memory
 - psh: interactive shell with the power of perl
 
-## Ressources
+## Resources
 
 ### english
 

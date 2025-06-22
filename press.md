@@ -14,8 +14,8 @@
 - linux-magazin.de; [email](redaktion@linux-magazin.de);mru
 - linux-user.de (magazin); [email](redaktion@linux-user.de);mru
 - lwn.net; [email](lwn@lwn.net);mru
-- phoronix.com[email](news@phoronix.com);mru
-- softpedia.com[webform](http://linux.softpedia.com/get/System/Operating-Systems/Linux-Distributions/grml-916.shtml);mru
+- phoronix.com; [email](news@phoronix.com);mru
+- softpedia.com; [webform](http://linux.softpedia.com/get/System/Operating-Systems/Linux-Distributions/grml-916.shtml);mru
 - easylinux (magazin); [email](info@linuxnewmedia.de);mru
 - news.ycombinator.com; [webform](http://news.ycombinator.com/submit);
 - osnews.com [webform](http://www.osnews.com/submit); mru

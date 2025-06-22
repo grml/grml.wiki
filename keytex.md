@@ -24,7 +24,7 @@ using a Dual-Head setup on Linux based on
     * Par3: Text/Paragraph/Content which is part of the slide
     * Par4: Text/Paragraph/Content which is part of the notes
 
-*FIXXME: Alternatively: combine `Par1` and `Par2` to a two-character
+*FIXME: Alternatively: combine `Par1` and `Par2` to a two-character
 parameter like `cm` (center/middle), `lt` (left/top), and so forth.
 (only nine combinations possible)*
 
@@ -34,7 +34,7 @@ In general: every graphic content will be placed independent from the
 text at a "deeper" level. Therefore no text will be hidden behind any
 graphic.
 
-*FIXXME:* The graphics-commands of this section are related to the
+*FIXME:* The graphics-commands of this section are related to the
 *previous\|following* `\ktText`-statement
 
 `\ktWideGr[Par1][Par2]{width}{file}`
@@ -58,7 +58,7 @@ screen with following options:
 `\handout{}`
 
 Things that are written in those tags appear only on handout documents
-that are compiled in a seperate (pdf)latex-run (FIXXME: how?).
+that are compiled in a separate (pdf)latex-run (FIXME: how?).
 
 ## Scripts
 

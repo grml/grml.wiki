@@ -117,9 +117,7 @@ Take a look at [the cheatcodes](cheatcodes) as well.
     - Asus M6800nb
     - Acer TravelMate 4002LMI
     - Compaq Evo N800v
-    - [[http://support.vaio.sony.eu/computing/vaio/specifications/in
-
-dex.aspx?l=de_AT&m=PCG-FX602\|Sony VAIO PCG-FX602\]\]
+    - [Sony VAIO PCG-FX602](http://support.vaio.sony.eu/computing/vaio/specifications/index.aspx?l=de_AT&m=PCG-FX602)
 
 1.  [Sony VAIO
     VGN-TZ2AWN](http://support.vaio.sony.eu/computing/vaio/specifications/index.aspx?l=de_AT&m=VGN-TZ2AWN_B)

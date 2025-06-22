@@ -19,7 +19,7 @@ provide Grml inside your PXE infrastructure.
 ## Requirements
 
 - Unix/Linux server as boot server (Windows works too, but the
-  instrcutions here are for Linux). The computer needs these services
+  instructions here are for Linux). The computer needs these services
   installed and configured:
   - DHCP server - provides your computer the IP address and boot
     information when booting from network

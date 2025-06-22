@@ -49,7 +49,7 @@ might be interesting for you not being the default:
     prompt_in2 '\C_Green|\C_LightGreen\D\C_Green> '
     prompt_out '<\#> '
 
-## Ressources
+## Resources
 
 ### english
 
