@@ -1,52 +1,26 @@
-# UTF-8 at grml
-
-## General information
-
-Starting with version 1.0 grml uses UTF-8 as default encoding. The main
-reason for this change is that all the other major Linux distributions
-(including
-[Debian](https://www.debian.org/releases/etch/i386/release-notes/ch-whats-new.en.html))
-use UTF-8 as well nowadays.
-
-## UTF-8 on grml
-
-### Bootoptions
-
-By default grml uses the UTF-8 encoding. To disable UTF-8 as default
-encoding just boot using:
-
-    grml lang=$LANG-iso
-
-... where $LANG is the corresponding language. For example use
-'lang=de-iso' to use german keyboard and ISO8859-15 encoding.
+Grml Live systems always operate in UTF-8 mode. The Linux Console
+is UTF-8 enabled, and the default locale(s) are also UTF-8 locales.
 
 ### Main configuration
 
-grml uses /etc/default/locale as configuration file for environment
-settings as suggested and supported by Debian. If you want to change
-settings inside this file either adjust it manually with the editor of
+grml uses /etc/default/locale as configuration file for environment settings as supported by Debian.
+If you want to change settings inside this file either adjust it manually with the editor of
 your choice or use the dialog based frontend named grml-setlang on your
-grml system. Make sure that your login shell sources the file so the
-configuration is available within your environment (done via
-/etc/zsh/zshenv in grml's zsh).
+grml system.
+Make sure that your login shell sources the file so the configuration is available within your environment (done via /etc/zsh/zshenv in grml's zsh).
 
 ### Main troubleshooting within a few seconds
 
-- Check the environment settings via 'env \| grep -i utf' and the
-  keyboard mode on plain console using 'kbd_mode'. Change environment
-  settings global via "grml-setlang $LANG[-iso]" (make sure you
+- Check the environment settings via `env | grep -i utf` and the
+  keyboard mode on plain console using `kbd_mode`. Change environment
+  settings global via `grml-setlang $LANG` (make sure you
   re-login or at least restart the shell so the environment variables
-  set in /etc/default/locale are being read). Change keyboard mode on
-  plain console via 'kbd_mode -a' (ASCII-mode) and 'kbd_mode -u'
-  (UTF-8).
-- Use unicode_start and unicode_stop on plain console to switch between
-  different settings.
-- If the application still has problems within UTF-8/ISO mode check
+  set in /etc/default/locale are being read).
+- If the application still has problems within UTF-8 check
   whether the application has a commandline switch which en-/disables
   UTF-8 (like 'screen -U', 'uxterm',...) or if there's a configuration
   file available which can be adjusted according to your needs and the
-  appropriate mode. If that does not work use luit as a wrapper, just
-  invoke something like ''LANG=de_DE.iso88591 luit centericq'.
+  appropriate mode.
 - Console : before running loadkeys fr, take a look at
   /usr/share/keymaps/i386/azerty/ to select the correct map. (if you
   type loadkeys fr, you don't have accents and € ; the correct choice is
@@ -59,8 +33,6 @@ configuration is available within your environment (done via
 - console-setup: Setup the font and the keyboard on the console
 - dynafont: Module for konwert package which loads UTF-8 fonts
   dynamically
-- utf8-migration-tool: Debian UTF-8 migration wizard (not shipped by
-  grml due to space reasons)
 - xutils: provides /usr/bin/luit (a filter that can be run between an
   arbitrary application and a UTF-8 terminal emulator)
 
@@ -86,23 +58,7 @@ configuration is available within your environment (done via
 - luit: a filter that can be run between an arbitrary application and a
   UTF-8 terminal emulator
 
-## Software known to have problems with UTF-8
-
-You can find software within grml's package selection that does not
-(yet) support UTF-8/unicode. If you find software having problems within
-UTF-8 environment not yet listed here please feel free to extend the
-list.
-
-- mrxvt
-- aterm
-- centericq (check [centerim](https://repo.or.cz/w/centerim.git) for
-  updates or use package centericq-utf8 or centericq via luit)
-
-Notice: software known to cause problems with UTF-8 is started within a
-ISO8859-15 environment plus the luit wrapper on grml, see the following
-shell configuration part for details.
-
-## Tipps when working with UTF-8
+## Tips for working with UTF-8
 
 ### Shell configuration
 
@@ -120,23 +76,6 @@ You can use this function to check whether you have an UTF-8 environment
 and work around problematic software via something like:
 
     isutfenv && [ -n "$LANG" ] && alias mrxvt="LANG=${LANG/(#b)(*)[.@]*/$match[1].iso885915} luit mrxvt"
-
-Some further snippets from [grml's zsh
-configuration](https://grml.org/zsh/):
-
-      alias term2iso="echo 'Setting terminal to iso mode' ; echo -e '^[%@'"
-      alias term2utf="echo 'Setting terminal to utf-8 mode'; echo -e '^[%G'"
-
-      alias utf2iso='if isutfenv ; then
-       for ENV in `env | grep UTF` ; do
-           eval export "$(echo $ENV | sed 's/UTF-8/iso885915/')"
-       done
-       fi'
-      alias iso2utf='if isutfenv ; then
-       for ENV in `env | grep '\.iso'` ; do
-           eval export "$(echo $ENV | sed 's/iso.*/UTF-8/')"
-       done
-       fi'
 
 ### Get real UTF-8 support on plain console
 
@@ -175,26 +114,8 @@ and vice versa:
     wget http://www.linux-cjk.net/Console/garabik/UTF-8-demo.txt.gz
     zcat UTF-8-demo.txt.gz
 
-### Running terminal in ISO mode on a UTF-8 system
-
-You might notice problems with the terminal, if your local system uses
-UTF-8 whereas the remote system you're connecting to (for example via
-SSH) uses ISO mode (iso8859-1\[5\] for example). To get an appropriate
-terminal running X on your local system just invoke uxterm (a wrapper
-around the xterm(1) program that invokes the latter program with the
-'UXTerm' X resource class set if necessary). If you want to get a plain
-ISO terminal even if your local system and its environment uses UTF-8
-invoke /usr/bin/iso-term on your grml system. iso-term is a simple
-wrapper script that changes all the UTF-8 stuff inside your environment
-(check via running 'env') to iso885915 and invokes x-terminal-emulator
-then. finally you can also invoke your applications via the luit
-wrapper, for example via 'LANG=de_DE.iso88591 luit zsh'.
-
 ## Further useful resources
 
-- [UTF8 Broken Apps @
-  wiki.debian.org](https://wiki.debian.org/UTF8BrokenApps)
-- [HOWTO Make your system use unicode/utf-8 @
-  Gentoo Wiki](https://wiki.gentoo.org/wiki/UTF-8)
-- [UTF-8 and Unicode FAQ for Unix/Linux by Markus
-  Kuhn](https://www.cl.cam.ac.uk/~mgk25/unicode.html)
+- [UTF8 Broken Apps @ wiki.debian.org](https://wiki.debian.org/UTF8BrokenApps)
+- [HOWTO Make your system use unicode/utf-8 @ Gentoo Wiki](https://wiki.gentoo.org/wiki/UTF-8)
+- [UTF-8 and Unicode FAQ for Unix/Linux by Markus Kuhn](https://www.cl.cam.ac.uk/~mgk25/unicode.html)
