@@ -58,8 +58,6 @@
 - Ssh to ilo
 - Power on server or reset server
 
-<!-- -->
-
        <code>
        </>hpiLO-> power on
        # or
@@ -82,8 +80,6 @@
 
 - Apache grml image webserver
 
-<!-- -->
-
     mkdir /tmp/iloimg
     cat > iloimg-httpd.conf <<HERE
     ServerRoot "/tmp/iloimg"
@@ -99,8 +95,6 @@
 
 - ILO Settings
 
-<!-- -->
-
       <code>
       </>hpiLO-> vm cdrom get
       </>hpiLO-> vm cdrom insert http://xxx.xxx.xxx.xxx:5555/grml_2009.05.iso
@@ -114,17 +108,13 @@
 
 - GRML 2009.05:
 
-<!-- -->
-
       Just type "serial" at grml boot loader prompt
 
 - GRML 2009.10:
 
-<!-- -->
-
       Press [ESC] to show up grml boot loader prompt on vsp and than "serial"
 
-\* GRML 2017.05 on a host with a "real" serial port
+* GRML 2017.05 on a host with a "real" serial port
 
       * open grml.iso with a hex editor such as dhex on linux
       * search for the string "vesamenu bootsplash" to find the isolinux.cfg inside the image

@@ -15,33 +15,18 @@ released with the version of grml you're trying to remaster, though any
 later version should work as well.
 
 - Download grml iso and the assocaited sha1.asc signature from a mirror.
-
-<!-- -->
-
 - Please, verify the downloaded file:
-
-<!-- -->
 
     $ gpg --verify grml64_2011.12.iso.sha1.asc
 
 - Install [grml-live](https://grml.org/grml-live/) from the [Grml.org
   repositories.](http://deb.grml.org/)
-
-<!-- -->
-
 - Then, as root:
 
-<!-- -->
-
-- Edit config in /etc/grml/grml-live.local and /etc/grml/fai/\* to your
+- Edit config in /etc/grml/grml-live.local and /etc/grml/fai/* to your
   liking.
   - Also take a look at CHROOT_INSTALL in grml-live.local.
-
-<!-- -->
-
 - Build:
-
-<!-- -->
 
     # grml-live -A -V -u -e ~/Downloads/grml64_2011.12.iso -s testing -c DEBORPHAN,GRMLBASE,GRML_FULL,RELEASE,AMD64,IGNORE -r "Remastered" -g grml64 -o /tmp/grml64
 
@@ -57,8 +42,8 @@ following table:
 | small 2017.05 | insert here |
 
 The next grml release following 2017.05 will have the list of FAI
-recipies that were used to build the image inside the iso in \*insert
-path here\*
+recipies that were used to build the image inside the iso in *insert
+path here*
 
 If you have trouble using these instructions, please join our [IRC
 support channel](https://grml.org/irc/).

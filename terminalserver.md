@@ -46,8 +46,6 @@ Necessary steps to integrate Grml in a running network boot setup:
   Grml flavour, so use "live-media-path=/live/grml32-full" if you're
   running grml32-full instead of grml64-full for example!):
 
-<!-- -->
-
     LABEL grml
     KERNEL vmlinuz
     APPEND root=/dev/nfs rw nfsroot=192.168.0.1:/live/image live-media-path=/live/grml64-full/ boot=live lang=us nomce
@@ -55,28 +53,20 @@ Necessary steps to integrate Grml in a running network boot setup:
 
 - You must give an IP address to the nfsroot option
 
-<!-- -->
-
 - If you encounter "Kernel panic - not syncing: VFS Unable to mount root
   fs on unknown-block(0,255)" it may be caused by a linebreak in the
   APPEND section. Make sure all the boot parameters after APPEND are in
   one long line without linebreaks.
-
-<!-- -->
 
 - If you use any nondefault path where your grml-iso content is on your
   filesystem, do not forget to update your nfsroot accordingly. You must
   export the directory with the GRML-iso contents directly, you can not
   export a higher level directory and point to it using live-media-path.
 
-<!-- -->
-
     mount -o loop grml.iso /mnt/foo => nfsroot=<IP>:/mnt/foo
 
 - If your NFS Server only speaks NFSv2, you will need another bootoption
   for grml \>= 1.1:
-
-<!-- -->
 
     nfsopts=v2
 
@@ -103,31 +93,19 @@ boot setup:
   the nfsroot= entrys to match your ip and path.
 - Add the following entrys to the configuration file of your dhcp
   server:
-           next-server xx.xx.xx.xx; 
-           filename "pxelinux.0";
+
+      next-server xx.xx.xx.xx;
+      filename "pxelinux.0";
 
   Where xx.xx.xx.xx is the ip adress of your server. **Restart** the
   dhcpd server. Some tftp setups may require an absolute path for
   filename, but normaly the path is relative to your tftpboot directory.
 
-<!-- -->
-
 - That's it!
 
 ## Grml netboot packages
 
-### For current releases
-
-- [netboot package for Grml32
-  2014.11](http://download.grml.org/grml_netboot_package_grml32-full_2014.11.tar.bz2)
-  ([gpg signed
-  sha1sum](http://download.grml.org/grml_netboot_package_grml32-full_2014.11.tar.bz2.sha1.asc))
-- [netboot package for Grml64
-  2014.11](http://download.grml.org/grml_netboot_package_grml64-full_2014.11.tar.bz2)
-  ([gpg signed
-  sha1sum](http://download.grml.org/grml_netboot_package_grml64-full_2014.11.tar.bz2.sha1.asc))
-
-The netboot package contains a complete tftpboot directory:
+The netboot package contains a complete tftpboot directory. It is available from https://grml.org/download/ .
 
 - **tftpboot/vmlinuz** - The grml linux kernel image
 - **tftpboot/initrd.img** - Netboot ready initrd

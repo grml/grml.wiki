@@ -63,7 +63,7 @@ Reference: /etc/openvpn/openvpn.conf on server:
     cp /usr/share/doc/openvpn/examples/sample-config-files/client.conf /etc/openvpn/openvpn.conf
     vim /etc/openvpn/openvpn.conf
 
-... and adjust 'remote \$IP 1194', activate 'tls-auth ta.key 1' and
+... and adjust 'remote $IP 1194', activate 'tls-auth ta.key 1' and
 'ns-cert-type server' and adjust ca/cert/key stuff
 
 Reference: /etc/openvpn/openvpn.conf on client:
@@ -131,8 +131,6 @@ Reference: /etc/openvpn/openvpn.conf on client:
 - use management interface: management 127.0.0.1 1234
 - use 'push "route 192.168.10.0 255.255.255.0"' to redirect clients...
 - example how to revoke a client:
-
-<!-- -->
 
     cd /etc/openvpn/easy-rsa && ./revoke-full client2
     cp keys/crl.pem /etc/openvpn/

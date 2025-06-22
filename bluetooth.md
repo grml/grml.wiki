@@ -1,5 +1,3 @@
-# Grml and bluetooth
-
 ## bluetooth hid (mouse)
 
 Take a look at the script 'bt-hid'. Run 'bt-hid start' as user root and
@@ -20,8 +18,3 @@ access point (NAP\]) and grml-btnetc (program to join a bluetooth
 network). Take a look at the EXAMPLES section of the manpages
 grml-btnetc and grml-btnets for instructions how to set up a network
 over bluetooth.
-
-## Links
-
-     * [[http://www.holtmann.org/linux/bluetooth/|Bluetooth and Linux]]
-     * bluetooth as low-power wlan (pan) [[http://bluez.sourceforge.net/contrib/HOWTO-PAN|HOWTO-PAN]]

@@ -12,10 +12,10 @@ be present for live-installation, otherwise you might run into a freeze.
 ### Start/Stop of daemons
 
 - Initscript/maintainer-scripts using start-stop-daemon with the
-  ‘--exec’ option might fail running because /proc/\$PID/exe points to
-  /GRML/\$DAEMON instead of \$DAEMON due to the unionfs overlay layout.
+  ‘--exec’ option might fail running because /proc/$PID/exe points to
+  /GRML/$DAEMON instead of $DAEMON due to the unionfs overlay layout.
   Just run the start-stop-daemon command without the --exec option. If
-  you want to stop a daemon manually use 'kill \$PID'.
+  you want to stop a daemon manually use 'kill $PID'.
 
 ## Problems related to booting
 

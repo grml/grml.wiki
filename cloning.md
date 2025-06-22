@@ -53,7 +53,7 @@ Notice: this page is under construction. Feedback and help appreciated!
     # push via ftp:
     lftp user@host:/path mirror -R source target
 
-    # pull via ftp: 
+    # pull via ftp:
     lftp user@host:/path mirror source target
 
     # Moving files around on local filesystem:
@@ -95,6 +95,4 @@ Notice: this page is under construction. Feedback and help appreciated!
 - dcfldd: usage like dd, but shows progress
 - aimage , afcat, afinfo : makes compressed images
 
-<!-- -->
-
-            aimage /dev/sda1 sda1.aff  .....then:    afcat sda1.aff | dd of=/dev/sdb1
+      aimage /dev/sda1 sda1.aff  .....then:    afcat sda1.aff | dd of=/dev/sdb1

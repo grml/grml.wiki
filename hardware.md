@@ -13,24 +13,24 @@ who comes up with the same problem will profit from your experience!
 If you experience lockups or other hardware failures, disable buggy APIC
 interrupt routing:
 
-              grml noapic nolapic
+    grml noapic nolapic
 
 Disable ACPI for PCI maps (some HP servers and Via-based machines):
 
-              grml pci=noacpi
+    grml pci=noacpi
 
 Deactivate SMP-kernel and use only one processor:
 
-              grml nosmp
+    grml nosmp
 
 Disable framebuffer if you get a black/blank screen or notice problems
 with your display via:
 
-              grml video=ofonly
+    grml video=ofonly
 
 ... or just:
 
-              nofb
+    nofb
 
 Take a look at [the cheatcodes](cheatcodes) as well.
 
@@ -110,8 +110,6 @@ Take a look at [the cheatcodes](cheatcodes) as well.
 14. IBM Thinkpad T43p
 15. IBM Thinkpad R52
 16. IBM Thinkpad T20
-
-<!-- -->
 
       *NOTE: Start X with "grml-x -module vesa -mode 1024x768"
     - HP Compaq 6510b

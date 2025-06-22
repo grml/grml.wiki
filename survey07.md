@@ -79,7 +79,7 @@ needs more attention in other countries.
 **Conclusion:** english is established, accepted and well known amongst
 grml users. Several people want to have 'LC_MESSAGES=en_US' (so
 interface is english) whereas they want to have a german keyboard layout
-or de_DE/de_AT for the other LC\_\* variables. German interfaces aren't
+or de_DE/de_AT for the other LC_* variables. German interfaces aren't
 import for our users in general so we won't waste time in translation of
 our own scripts. Item for our todo list: we should invent a bootoption
 like 'denglish'.
@@ -326,7 +326,7 @@ and 'xkeyboard=de' don't seem to be well known.
 
 **Conclusion:** We should invent a bootoption which uses something like
 german keyboard, english interface settings (LC_MESSAGES) but the other
-environment (LC\_\*) in german as well.
+environment (LC_*) in german as well.
 
 **Interesting answers**:
 
@@ -495,21 +495,13 @@ Another 1053kB. Which features does it provide that aren't available in
 all the other existing window managers on grml yet?
 
 - a configurable and faster Gecko-based webbrowser than Firefox and with
-  such
-
-<!-- -->
-
-    cool features as regexp-based location bar and paste configuration: kazehakase
+  such cool features as regexp-based location bar and paste configuration: kazehakase
 
 "After unpacking 22.7MB of additional disk space will be used." - sorry,
 no chance :)
 
 - It would be nice if servers like ssh and telnet and ftp were incuded
-  in
-
-<!-- -->
-
-    grml and started upon system startup.
+  in grml and started upon system startup.
 
 That's possible since ages. Check out bootoption 'ssh=password'.
 
@@ -718,7 +710,7 @@ multiple answers):
 #### Which tools do you use most frequently on grml?
 
 Too many different answers to count... Common answers included vi/vim,
-\[c\]fdisk, top, ssh, dd, grml-tips, grml-\*.
+[c]fdisk, top, ssh, dd, grml-tips, grml-*.
 
 **Interesting answers:**
 

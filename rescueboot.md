@@ -142,16 +142,16 @@ entries. Also be aware that the "insmod", "set root=..." and "search
 
 ## Important Bootoptions for Rescueboot and related Debugging
 
-     * bootid=something: use specified argument as identifier for the ISO (by default corresponds to $GRML_FLAVOUR$VERSION without any special characters and whitespaces, like grml64small201205)
-     * break=something: start debugshell during initramfs stage break=something (where valid arguments for something are: top, modules, premount, mount, mountroot, bottom, init)
-     * debug=1: be more verbose about boot sequence execution
-     * findiso=...:  look for the specified ISO file on all disks where it usually looks for the .squashfs file
-     * ignore_bootid: disable boot ID verification
-     * live-media-path=...: set path to the live filesystem on the medium (needs to be /live/$GRML_FLAVOUR/ by default, where $GRML_FLAVOUR is something like grml64-full, grml32-full, grml64-small,...)
-     * noeject: do not //eject// ISO/CD after halt/reboot
-     * noprompt: do not //prompt// to remove the ISO/CD when halting/rebooting the system
-     * toram: copy the whole ISO to RAM and run from there
-     * toram=filename.squashfs: copy only the specified file to RAM and run from there (example: toram=grml64-small.squashfs)
+* bootid=something: use specified argument as identifier for the ISO (by default corresponds to $GRML_FLAVOUR$VERSION without any special characters and whitespaces, like grml64small201205)
+* break=something: start debugshell during initramfs stage break=something (where valid arguments for something are: top, modules, premount, mount, mountroot, bottom, init)
+* debug=1: be more verbose about boot sequence execution
+* findiso=...:  look for the specified ISO file on all disks where it usually looks for the .squashfs file
+* ignore_bootid: disable boot ID verification
+* live-media-path=...: set path to the live filesystem on the medium (needs to be /live/$GRML_FLAVOUR/ by default, where $GRML_FLAVOUR is something like grml64-full, grml32-full, grml64-small,...)
+* noeject: do not //eject// ISO/CD after halt/reboot
+* noprompt: do not //prompt// to remove the ISO/CD when halting/rebooting the system
+* toram: copy the whole ISO to RAM and run from there
+* toram=filename.squashfs: copy only the specified file to RAM and run from there (example: toram=grml64-small.squashfs)
 
 For further bootoptions and related documentation please visit
 <https://grml.org/cheatcodes/>

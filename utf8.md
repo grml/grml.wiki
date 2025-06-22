@@ -17,7 +17,7 @@ encoding just boot using:
 
     grml lang=$LANG-iso
 
-... where \$LANG is the corresponding language. For example use
+... where $LANG is the corresponding language. For example use
 'lang=de-iso' to use german keyboard and ISO8859-15 encoding.
 
 ### Main configuration
@@ -34,7 +34,7 @@ configuration is available within your environment (done via
 
 - Check the environment settings via 'env \| grep -i utf' and the
   keyboard mode on plain console using 'kbd_mode'. Change environment
-  settings global via "grml-setlang \$LANG\[-iso\]" (make sure you
+  settings global via "grml-setlang $LANG[-iso]" (make sure you
   re-login or at least restart the shell so the environment variables
   set in /etc/default/locale are being read). Change keyboard mode on
   plain console via 'kbd_mode -a' (ASCII-mode) and 'kbd_mode -u'

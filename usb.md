@@ -48,7 +48,7 @@ but might be useful if grml2usb isn't an option for you.
 
 Note: if you are using Windows you might want to use
 [win32-image-writer](https://launchpad.net/win32-image-writer) (just
-rename the Grml-ISO to grml\*.img) or [RawWrite
+rename the Grml-ISO to grml*.img) or [RawWrite
 dd](http://www.chrysocome.net/dd).
 
 ## Manual approach
@@ -62,12 +62,12 @@ dd](http://www.chrysocome.net/dd).
   /dev/sda1)
 - Create a disklabel (e.g. dosfslabel /dev/sda1 GRML)
 - Mount the usbstick (e.g. mount /dev/sda1 /mnt/external1)
-- Copy everything to the usbstick (e.g. cp -r /mnt/grml-iso/\*
+- Copy everything to the usbstick (e.g. cp -r /mnt/grml-iso/*
   /mnt/external1).
 - Move all files from /mnt/external1/boot/isolinux/ (mv
-  /mnt/external1/boot/isolinux/\* /mnt/external1/) to root of usb-stick
+  /mnt/external1/boot/isolinux/* /mnt/external1/) to root of usb-stick
   - *recent grml versions (\>= grml 2008.11):* the files linux26 and
-    initrd.gz must remain in boot/\$FLAVOUR (/boot/grml,
+    initrd.gz must remain in boot/$FLAVOUR (/boot/grml,
     /boot/grmlmedium,...), but it is necessary to copy both to
     /mnt/external1, while using syslinux v3.63 (ubuntu 8.10)
   - *old grml versions (older than grml 2008.11):* move the files
@@ -161,7 +161,7 @@ first partition of the USB device and that the partition really starts
 at the first sector of the USB device. Verify this via running 'cfdisk
 /dev/sda' (adjust /dev/sda to your usb device). If 'cfdisk' doesn't
 work, use fdisk or \[g\]parted. Also, make sure that the disk is
-bootable. There should be a \* (star) below column 'boot'.
+bootable. There should be a * (star) below column 'boot'.
 
 ## grml2hd on usb/firewire devices
 
@@ -170,11 +170,6 @@ grml2hd please make sure the root= option on the kernelcommand line (in
 lilo/grub) is correct, otherwise booting will fail as the root
 filesystem can not be found. To work around the issue at all you could
 use labels/UUIDs as well.
-
-## Grml on usb devices and DVDs via WinBuilder
-
-Based on the tool [WinBuilder](http://winbuilder.net/) you can build
-Boot-CDs and USB-Boot-Devices.
 
 # Making a bootable grml32/grml64/ubuntu usb-stick
 

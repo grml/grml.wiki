@@ -63,7 +63,7 @@ pen via [grml2usb](usb)) and did a normal
 [grml2hd](https://grml.org/grml2hd/) installation (took about 5 minutes
 overall). As grml supports installation on external USB and firewire
 devices out-of-the-box that's not a big deal. If you want to install
-\*plain\* Debian (as in: not grml) just boot grml from usb pen and
+*plain* Debian (as in: not grml) just boot grml from usb pen and
 install Debian via
 [grml-debootstrap](https://grml.org/grml-debootstrap/).
 
@@ -72,8 +72,6 @@ install Debian via
 - [hwinfo output](https://grml.org/x61s/hwinfo.txt)
 - [lspci](https://grml.org/x61s/lspci.txt)
 - [lsusb](https://grml.org/x61s/lsusb.txt)
-
-<!-- -->
 
     % lspci
     00:00.0 Host bridge: Intel Corporation Mobile PM965/GM965/GL960 Memory Controller Hub (rev 0c)
@@ -119,7 +117,7 @@ via the Lenovo tool inside Windows Vista.
 
 ## RAM
 
-I bought an upgrade from 2\*512MB to 2\*1024MB RAM (using original
+I bought an upgrade from 2*512MB to 2*1024MB RAM (using original
 Lenovo SODIMM/DDR2 RAM running at 667 MHz).
 
 ## X.org
@@ -180,7 +178,7 @@ The Sierra Wireless UMTS modem works running:
     # gcom -d /dev/ttyUSB0
     # wvdial --config /etc/wvdial.conf.umts $PROVIDER
 
-\$PROVIDER is 'tmusb' (T-Mobile USB variant in grml's
+$PROVIDER is 'tmusb' (T-Mobile USB variant in grml's
 /etc/wvdial.conf.umts configuration) in my case.
 
 Tip: If you don't get a /dev/ttyUSB0 device make sure to check out
@@ -314,7 +312,7 @@ Works. All you have to do is adjust /etc/uswsusp.conf:
 
 and make sure you boot with a valid resume=/dev/... kernel option (make
 it permanent via /etc/lilo.conf or /boot/grub/menu.lst) and finally do
-not forget to rebuild initramfs via 'update-initramfs -c -t -k \$(uname
+not forget to rebuild initramfs via 'update-initramfs -c -t -k $(uname
 -r)' if you are using it so it's aware of the resume feature.
 
 ## Extra keys

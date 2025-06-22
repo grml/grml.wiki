@@ -14,15 +14,13 @@ using a Dual-Head setup on Linux based on
 
 - `Par1`: horizontal position; could be one of:
 
-<!-- -->
-
        - ''c''(enter) - default if not given at all
        - ''l''(eft)
        - ''r''(ight)
     * ''Par2'': vertical position; could be one of:
        - ''t''(op)
        - ''m''(iddle) - default if not given at all
-       - ''b''(ottom) 
+       - ''b''(ottom)
     * Par3: Text/Paragraph/Content which is part of the slide
     * Par4: Text/Paragraph/Content which is part of the notes
 

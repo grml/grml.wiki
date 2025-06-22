@@ -65,8 +65,8 @@ A debian package of the madwifi-ng drivers is available in /usr/src/ on
 the grml 0.6 and grml 0.7 iso. Timo 'Spida' Boettcher thankfully
 contributed a script named 'ath-switcher' which tries to detect the
 Atheros chipset and install the madwifi-ng package if necessary. To
-manually install the package run 'dpkg -r madwifi-modules-\$(uname -r) ;
-dpkg -i /usr/src/madwifi\*.deb'.
+manually install the package run 'dpkg -r madwifi-modules-$(uname -r) ;
+dpkg -i /usr/src/madwifi*.deb'.
 
 #### D-Link DwL-122 USB
 
@@ -74,28 +74,20 @@ dpkg -i /usr/src/madwifi\*.deb'.
 - connect your device with the usb-bus
 - load the required modules (see 'hwinfo --netcard'):
 
-<!-- -->
-
        # modprobe prism2_usb
 
 - configure and adapt the config-file (/etc/wpa_supplicant.conf)
 - enable your wlan-device:
 
-<!-- -->
-
        # wpa_supplicant -Bw -c/etc/wpa_supplicant.conf -Dhostap -iwlan0
 
 - now you can configure your interface (static) with:
-
-<!-- -->
 
       # ifconfig wlan0 your_ip netmask your_netmask
       # vim /etc/resolv.conf  # insert your nameserver
       # route add default gw your_default_gateway
 
 - or (dynamic network via dhcp):
-
-<!-- -->
 
       # dhclient wlan0
 
@@ -138,8 +130,6 @@ To make this changes permanently add the following line to
 
 - -D\<driver\> --- here you can set the driver for your wlan-card. There
   are some drivers you can use:
-
-<!-- -->
 
       hostap     : prism 2/2.5/3
       hermes     : Hermes 1/Hermes 2

@@ -8,14 +8,14 @@ official documents!**
 ## grml-tips
 
 Starting with grml 0.6 and grml-small 0.2 a script named 'grml-tips' is
-available on the live-CD. Just run 'grml-tips \$KEYWORD' to get tips,
-tricks and useful hints on \$KEYWORD.
+available on the live-CD. Just run 'grml-tips $KEYWORD' to get tips,
+tricks and useful hints on $KEYWORD.
 
 ## Switch language/keyboard
 
 If you want to change the keyboard layout (default is us) use the
 bootparam "lang". For example boot with "grml lang=de" to activate
-german keyboard and settings (\$LANG, \$LC\_...). If you have a running
+german keyboard and settings ($LANG, $LC_...). If you have a running
 grml-system and want to switch between german and english use
 "grml-lang", for example "grml-lang de" to switch to german settings.
 Take a look at the [language section in the
@@ -58,15 +58,19 @@ after that you configure OpenAFS with your cell name and your
 databaseservers for that cell. Please activate the freelancer mode, it
 makes accessing other cells easier.
 
-    prepare_ramdisk.sh /var/cache/openafs start
-    dpkg-reconfigure krb5-config
-    dpkg-reconfigure openafs-client
+```
+prepare_ramdisk.sh /var/cache/openafs start
+dpkg-reconfigure krb5-config
+dpkg-reconfigure openafs-client
+```
 
 After this two steps you should be able to obtain valid krb5 tickets and
 should be able to access various afs cells. Maybe a aklog tells you it
 can't find the correct cell.
 
-    aklog -d -cell cell.name.tld -k KRB5.REALM.TLD
+```
+aklog -d -cell cell.name.tld -k KRB5.REALM.TLD
+```
 
 Is the correct term for aklog to obtain a valid OpenAFS-token after
 obtaining a valid krb5-ticket.
@@ -82,21 +86,25 @@ well as 'modprobe libafs', but the kernel module registers itself as
 Probing of IDE-devices by the kernel might last long (tested with vmware
 5.0.0), see relevant output of dmesg:
 
-    ide1: BM-DMA at 0x1458-0x145f, BIOS settings: hdc:DMA, hdd:pio
-    Probing IDE interface ide1...
-    hdc: VMware Virtual IDE CDROM Drive, ATAPI CD/DVD-ROM drive
-    ide1 at 0x170-0x177,0x376 on irq 15
-    Probing IDE interface ide0...
-    Probing IDE interface ide2...
-    Probing IDE interface ide3...
-    Probing IDE interface ide4...
-    Probing IDE interface ide5...
-    hdc: ATAPI 1X CD-ROM drive, 32kb Cache, UDMA(33)
+```
+ide1: BM-DMA at 0x1458-0x145f, BIOS settings: hdc:DMA, hdd:pio
+Probing IDE interface ide1...
+hdc: VMware Virtual IDE CDROM Drive, ATAPI CD/DVD-ROM drive
+ide1 at 0x170-0x177,0x376 on irq 15
+Probing IDE interface ide0...
+Probing IDE interface ide2...
+Probing IDE interface ide3...
+Probing IDE interface ide4...
+Probing IDE interface ide5...
+hdc: ATAPI 1X CD-ROM drive, 32kb Cache, UDMA(33)
+```
 
 So in this case only ide is relevant. Let's skip probing of the other
 ide-devices via kerneloption ide?=noprobe. Usage example:
 
+```
 grml ide0=noprobe ide2=noprobe ide3=noprobe ide4=noprobe ide5=noprobe
+```
 
 \[Tip by [mika](https://grml.org/team/)\]
 
@@ -106,38 +114,40 @@ Besides the possibilities to boot grml from CD, USB/Firewire device or
 via network using [grml-terminalserver](https://grml.org/terminalserver/)
 you can boot a grml-ISO from your harddisk as well.
 
-\* Copy the grml-ISO to a partition on your harddisk (e.g. hda5):
+* Copy the grml-ISO to a partition on your harddisk (e.g. hda5):
 
-    grml tohd=/dev/hda5
+```
+grml tohd=/dev/hda5
+```
 
-\* Reboot to your Linux box and create a directory named grml in /boot
+* Reboot to your Linux box and create a directory named grml in /boot
 of your linux partition ('mkdir /boot/grml').
 
-\* Copy the files "linux26" and "minirt26.gz" from grml_CD/boot/isolinux
+* Copy the files "linux26" and "minirt26.gz" from grml_CD/boot/isolinux
 to /boot/grml/.
 
-\* Adjust your bootloader.
+* Adjust your bootloader.
 
 - Example for Grub: add an entry for grml to /boot/grub/menu.lst:
 
-<!-- -->
-
-    # this entry boots grml from iso_image  on /dev/hda5
-    title   Grml
-    root  (hd0,4)
-    kernel  /boot/grml/linux26 fromhd=/dev/hda5 ramdisk=100000
-    initrd  /boot/grml/minirt26.gz
+```
+# this entry boots grml from iso_image  on /dev/hda5
+title   Grml
+root  (hd0,4)
+kernel  /boot/grml/linux26 fromhd=/dev/hda5 ramdisk=100000
+initrd  /boot/grml/minirt26.gz
+```
 
 - Example for /etc/lilo.conf:
 
-<!-- -->
+```
+image=/boot/grml/linux26
+  append="fromhd=/dev/hda5 ramdisk=100000"
+  label=Grml
+  initrd=/boot/grml/minirt26.gz
+```
 
-    image=/boot/grml/linux26
-      append="fromhd=/dev/hda5 ramdisk=100000"
-      label=Grml
-      initrd=/boot/grml/minirt26.gz
-
-\* That's it. Reboot and pick Grml from the bootloader.
+* That's it. Reboot and pick Grml from the bootloader.
 
 \[Tip by boulhian and [mika](https://grml.org/team/)\]
 
@@ -185,47 +195,57 @@ it! To use the Hauppauge PVR250 with grml just download the firmware
 from <http://xs.qapla.org/ivtv/ivtv-fw.tar.bz2> and extract it to
 /lib/modules/:
 
-    # dmesg | grep tveeprom
+```
+# dmesg | grep tveeprom
+```
 
 should output something like
 
-    ivtv0: i2c attach to card #0 ok [client=tveeprom, addr=50]
-    tveeprom 0-0050: Hauppauge model 48134, rev J342, serial# 6564630
-    tveeprom 0-0050: tuner model is Temic 4009FR5 (idx 42, type 20)
-    tveeprom 0-0050: TV standards PAL(B/G) (eeprom 0x04)
-    tveeprom 0-0050: audio processor is MSP4418 (idx 25)
-    tveeprom 0-0050: decoder processor is SAA7115 (idx 19)
-    tveeprom 0-0050: has radio, has IR remote
+```
+ivtv0: i2c attach to card #0 ok [client=tveeprom, addr=50]
+tveeprom 0-0050: Hauppauge model 48134, rev J342, serial# 6564630
+tveeprom 0-0050: tuner model is Temic 4009FR5 (idx 42, type 20)
+tveeprom 0-0050: TV standards PAL(B/G) (eeprom 0x04)
+tveeprom 0-0050: audio processor is MSP4418 (idx 25)
+tveeprom 0-0050: decoder processor is SAA7115 (idx 19)
+tveeprom 0-0050: has radio, has IR remote
+```
 
 the interesting part is the line "tuner model is ...". note the tuner
 type, you'll need it later.
 
 To set up ivtv write the following to /etc/modutils/ivtv:
 
-       alias char-major-81 videodev
-       alias char-major-81-0 ivtv
-       options ivtv ivtv-debug=0 mpg_buffers=90
-       options tuner type=$tunermodel
-       options msp3400 once=1 simple=1 debug=0
-       add below ivtv msp3400 saa7115 tuner
+```
+alias char-major-81 videodev
+alias char-major-81-0 ivtv
+options ivtv ivtv-debug=0 mpg_buffers=90
+options tuner type=$tunermodel
+options msp3400 once=1 simple=1 debug=0
+add below ivtv msp3400 saa7115 tuner
+```
 
-With \$tunermodel= the number you got from dmesg earlier.
+With $tunermodel= the number you got from dmesg earlier.
 
 For the pvr500 or multiple other cards, you'll need more than one of
 this blocks. See docs on www.ivtvdriver.org
 
-    # rmmod tveeprom
-    # rmmod ivtv
-    # wget http://xs.qapla.org/ivtv/ivtv-fw.tar.bz2 && tar -C /lib/firmware/ -p -xjf ivtv-fw.tar.bz2
-    # cd /lib/firmware
-    # mv ivtv-fw-enc.bin v4l-cx2341x-enc.fw
-    # mv ivtv-fw-dec.bin v4l-cx2341x-dec.fw
-    # modprobe ivtv
-    % mplayer /dev/video0
+```
+# rmmod tveeprom
+# rmmod ivtv
+# wget http://xs.qapla.org/ivtv/ivtv-fw.tar.bz2 && tar -C /lib/firmware/ -p -xjf ivtv-fw.tar.bz2
+# cd /lib/firmware
+# mv ivtv-fw-enc.bin v4l-cx2341x-enc.fw
+# mv ivtv-fw-dec.bin v4l-cx2341x-dec.fw
+# modprobe ivtv
+% mplayer /dev/video0
+```
 
 You can use ptune to change the channel.
 
-    # ptune --freqtable pal-europe --tuner-num 0 --input /dev/video0 --channel SE1
+```
+# ptune --freqtable pal-europe --tuner-num 0 --input /dev/video0 --channel SE1
+```
 
 Even more informnation is in the wiki on the Homepage of ivtv at
 www.ivtvdriver.org
@@ -309,23 +329,23 @@ other end to do something with it.
 
 - First you create a named pipe with
 
-<!-- -->
+```
+mkfifo /tmp/fifo.wav
+```
 
-    mkfifo /tmp/fifo.wav
-
-- Then let one sound encoder sit on one side with (mppenc \[musepack\]
+- Then let one sound encoder sit on one side with (mppenc [musepack]
   is a very excellent program to encode your music, though sadly not
   widely known):
 
-<!-- -->
-
-    mppenc /tmp/fifo.wav track04.mpc&
+```
+mppenc /tmp/fifo.wav track04.mpc&
+```
 
 - On the other side you put a dvd-player like mplayer with
 
-<!-- -->
-
-    mplayer -af resample=44100 -vc null -vo null -ao pcm:fast:file=/tmp/fifo.wav -chapter 4-4 dvd://1
+```
+mplayer -af resample=44100 -vc null -vo null -ao pcm:fast:file=/tmp/fifo.wav -chapter 4-4 dvd://1
+```
 
 - It's sensible to use 44.1 khz for the output file and "vc null -vo
   null" does tell mplayer to not display video at all which makes it
@@ -373,15 +393,15 @@ burned to a CD-R with any CD burner software including Windows software.
   multisession approach and need to remaster grml.
 - Create 'scripts/grml.sh' with the following contents
 
-<!-- -->
+```bash
+#!/bin/bash
 
-    #!/bin/bash
-
-    ip link set dev eth0 up
-    ip addr add dev eth0 <address>/<prefix> brd +
-    ip route add default via <gateway>
-    echo "grml:<password>" | chpasswd
-    /etc/init.d/ssh start
+ip link set dev eth0 up
+ip addr add dev eth0 <address>/<prefix> brd +
+ip route add default via <gateway>
+echo "grml:<password>" | chpasswd
+/etc/init.d/ssh start
+```
 
 Substitute address, prefix, gateway and password with your values. If
 you don't want to use the plain text password here, use chpasswd
@@ -397,7 +417,9 @@ a router:
 
 Install of apt-cacher, the default config will do:
 
-    apt-get install apt-cacher
+```
+apt-get install apt-cacher
+```
 
 Usually you would now edit the clients sources.list to use apt-cacher.
 However, i wanted to force the clients to use apt-cacher without
@@ -409,14 +431,16 @@ Find out the ip's of the debian mirrors. For example: ftp.de.debian.org
 is 141.76.2.4 and ftp.at.debian.org is 213.129.232.18. Then add this to
 your firewall script:
 
-    DEBIAN_MIRRORS="141.76.2.4 213.129.232.18"
+```
+DEBIAN_MIRRORS="141.76.2.4 213.129.232.18"
 
-    for ip in ${DEBIAN_MIRRORS} ; do
-      ${IPTABLES} -t nat -A PREROUTING -s $subnet -d $ip -p tcp --dport 80 -j REDIRECT --to-port 3142
-    done
+for ip in ${DEBIAN_MIRRORS} ; do
+  ${IPTABLES} -t nat -A PREROUTING -s $subnet -d $ip -p tcp --dport 80 -j REDIRECT --to-port 3142
+done
+```
 
-( where \${IPTABLES} is the location of your iptables binary and
-\$subnet is your internal subnet )
+( where ${IPTABLES} is the location of your iptables binary and
+$subnet is your internal subnet )
 
 Voila, everybody in your subnet who does access either ftp.de.debian.org
 or ftp.at.debian.org will actually access your apt-cacher
@@ -424,7 +448,9 @@ or ftp.at.debian.org will actually access your apt-cacher
 To use apt-cacher on the router itself, you add this to your
 /etc/apt/apt.conf:
 
-    Acquire::http::Proxy "http://localhost:3142/";
+```
+Acquire::http::Proxy "http://localhost:3142/";
+```
 
 ## Remastering grml with out-of-tree NIC drivers and zfsonlinux
 
@@ -442,10 +468,12 @@ NIC drivers (with zfsonlinux thrown in as a bonus).
 1\. grab some tarballs from <http://sourceforge.net/projects/e1000/>,
 e.g.:
 
-    -rw-r--r-- 1 root root   269997 Sep  5 16:25 e1000e-2.5.4.tar.gz
-    -rw-r--r-- 1 root root   303648 Sep 17 02:23 igb-5.0.6.tar.gz
-    -rw-r--r-- 1 root root   362747 Sep 30 23:21 ixgbe-3.18.7.tar.gz
-    -rw-r--r-- 1 root root   140096 Sep 30 23:31 ixgbevf-2.11.3.tar.gz
+```
+-rw-r--r-- 1 root root   269997 Sep  5 16:25 e1000e-2.5.4.tar.gz
+-rw-r--r-- 1 root root   303648 Sep 17 02:23 igb-5.0.6.tar.gz
+-rw-r--r-- 1 root root   362747 Sep 30 23:21 ixgbe-3.18.7.tar.gz
+-rw-r--r-- 1 root root   140096 Sep 30 23:31 ixgbevf-2.11.3.tar.gz
+```
 
 2\. Extract them.
 
@@ -461,45 +489,53 @@ avoiding this).
 
 3.2. Create a dkms.conf saying (I'll use igb-5.0.6 as the example here):
 
-    AUTOINSTALL="yes"
-    BUILT_MODULE_NAME[0]="igb"
-    CLEAN="make clean"
-    DEST_MODULE_LOCATION="/updates"
-    DEST_MODULE_NAME[0]="igb"
-    PACKAGE_NAME="igb"
-    PACKAGE_VERSION="5.0.6-1"
+```
+AUTOINSTALL="yes"
+BUILT_MODULE_NAME[0]="igb"
+CLEAN="make clean"
+DEST_MODULE_LOCATION="/updates"
+DEST_MODULE_NAME[0]="igb"
+PACKAGE_NAME="igb"
+PACKAGE_VERSION="5.0.6-1"
+```
 
 I have not tried, but I think you should be able to avoid moving the
 source files from src/ to . by using a slightly different dkms.conf,
 such as:
 
-    AUTOINSTALL="yes"
-    BUILT_MODULE_NAME[0]="igb"
-    CLEAN="'make' -C src/ clean"
-    MAKE="'make' -C src/ all"
-    BUILT_MODULE_LOCATION="src/"
-    DEST_MODULE_LOCATION="/updates"
-    DEST_MODULE_NAME[0]="igb"
-    PACKAGE_NAME="igb"
-    PACKAGE_VERSION="5.0.6-1"
+```
+AUTOINSTALL="yes"
+BUILT_MODULE_NAME[0]="igb"
+CLEAN="'make' -C src/ clean"
+MAKE="'make' -C src/ all"
+BUILT_MODULE_LOCATION="src/"
+DEST_MODULE_LOCATION="/updates"
+DEST_MODULE_NAME[0]="igb"
+PACKAGE_NAME="igb"
+PACKAGE_VERSION="5.0.6-1"
+```
 
 3.3. Make sure the Makefiles of the modules get the kernel version to
 build for from the KERNELRELEASE environment variable instead of e.g.
 BUILD_KERNEL (which the Intel drivers use by default), because that's
 what dkms sets:
 
-    sed -i 's/BUILD_KERNEL/KERNELRELEASE/g' Makefile
+```
+sed -i 's/BUILD_KERNEL/KERNELRELEASE/g' Makefile
+```
 
 3.4. Optional: if you're using a custom kernel (not the grml default
-kernel), you may want to change the module source to use \#ifdef
-CONFIG_PM instead of \#ifdef CONFIG_PM_SLEEP as per
+kernel), you may want to change the module source to use #ifdef
+CONFIG_PM instead of #ifdef CONFIG_PM_SLEEP as per
 <https://sourceforge.net/p/e1000/patches/24/>.
 
 3.5. In each module directory, do (again, using igb-5.0.6 as an example;
 modify as necessary):
 
-    dkms add -m igb -v 5.0.6           
-    dkms mkdeb -m foo -v 5.0.6 --source-only
+```
+dkms add -m igb -v 5.0.6
+dkms mkdeb -m foo -v 5.0.6 --source-only
+```
 
 The second command will create a .deb and dump it somewhere under
 /var/lib/dkms/.
@@ -515,12 +551,14 @@ ZFSONLINUX, if you want). This involves creating the following files:
 
 /etc/grml/fai/config/hooks/instsoft.EXTRANIC (mode 755):
 
-    #!/bin/bash
-    set -u
-    set -e
-    . "$GRML_LIVE_CONFIG"
-    $ROOTCMD apt-get --yes --force-yes install \
-        dkms build-essential linux-headers-3.10-1-grml-amd64
+```bash
+#!/bin/bash
+set -u
+set -e
+. "$GRML_LIVE_CONFIG"
+$ROOTCMD apt-get --yes --force-yes install \
+    dkms build-essential linux-headers-3.10-1-grml-amd64
+```
 
 (You'll note this is inelegant because it hardcodes the kernel version;
 the point here is to make sure the kernel-headers are already installed
@@ -528,40 +566,46 @@ by the time the driver packages are installed.)
 
 /etc/grml/fai/config/scripts/EXTRANIC/50-dkms (mode 755):
 
-    #!/bin/zsh
-    set -u
-    set -e
-    . "$GRML_LIVE_CONFIG"
-    for kernelversion in $(${=ROOTCMD} sh -c 'ls -1 /boot/vmlinuz-*' \
-        | sed 's@.*boot/vmlinuz-@@'); do
-            echo "Building dkms modules for kernel $kernelversion."
-            ${=ROOTCMD} /etc/kernel/postinst.d/dkms "$kernelversion"
-    done
+```bash
+#!/bin/zsh
+set -u
+set -e
+. "$GRML_LIVE_CONFIG"
+for kernelversion in $(${=ROOTCMD} sh -c 'ls -1 /boot/vmlinuz-*' \
+    | sed 's@.*boot/vmlinuz-@@'); do
+        echo "Building dkms modules for kernel $kernelversion."
+        ${=ROOTCMD} /etc/kernel/postinst.d/dkms "$kernelversion"
+done
+```
 
 (This may not be necessary. It attempts to build all dkms modules once
 more, after all requested packages have been installed.)
 
 /etc/grml/fai/config/package_config/EXTRANIC:
 
-    e1000e-dkms
-    igb-dkms
-    ixgbe-dkms
-    ixgbevf-dkms
-    broadcom-sta-dkms
-    r8168-dkms
+```
+e1000e-dkms
+igb-dkms
+ixgbe-dkms
+ixgbevf-dkms
+broadcom-sta-dkms
+r8168-dkms
+```
 
 (Some of these are from stock Debian; the first four are the ones I
 built in step 3.)
 
 Optional: /etc/grml/fai/config/package_config/ZFSONLINUX:
 
-    spl-dkms
-    zfs-dkms
-    zfsutils
-    libnvpair1
-    libzfs1
-    libzpool1
-    libuutil1
+```
+spl-dkms
+zfs-dkms
+zfsutils
+libnvpair1
+libzfs1
+libzpool1
+libuutil1
+```
 
 /etc/grml/fai/config/files/etc/apt/sources.list.d/myrepo.list/EXTRANIC:
 
@@ -575,31 +619,37 @@ this is really the correct way of injecting it in the build process.)
 Optional: also create a ZFSONLINUX.asc with the zfsonlinux signing key
 inside. As of 2013-10, you can obtain it by running
 
-    gpg --keyserver subkeys.pgp.net --recv-keys 9A55B33CA71C1E00
-    gpg --armor --export 9A55B33CA71C1E00 >/etc/grml/fai/config/package_config/ZFSONLINUX.asc
+```
+gpg --keyserver subkeys.pgp.net --recv-keys 9A55B33CA71C1E00
+gpg --armor --export 9A55B33CA71C1E00 >/etc/grml/fai/config/package_config/ZFSONLINUX.asc
+```
 
 6\. Configure grml-live. In /etc/grml/grml-live.local, I have:
 
-    OUTPUT=/tmp/grml/grml-live
-    SUITE="sid"
-    FAI_DEBOOTSTRAP="sid http://cdn.debian.net/debian"
-    VERSION=$(date +%F)
-    RELEASENAME="grml64-extranic+zfs"
-    GRML_NAME="grml64-extranic+zfs"
-    HOSTNAME="grml-extranic+zfs"
-    ARCH="amd64"
-    DISTRI_NAME="grml-extranic+zfs"
-    NO_ADDONS_BSD4GRML='1'
-    EXIT_ON_MISSING_PACKAGES='1'
-    DEFAULT_BOOTOPTIONS="ssh=sekrit" # Be sure you understand what this does before using it
+```
+OUTPUT=/tmp/grml/grml-live
+SUITE="sid"
+FAI_DEBOOTSTRAP="sid http://cdn.debian.net/debian"
+VERSION=$(date +%F)
+RELEASENAME="grml64-extranic+zfs"
+GRML_NAME="grml64-extranic+zfs"
+HOSTNAME="grml-extranic+zfs"
+ARCH="amd64"
+DISTRI_NAME="grml-extranic+zfs"
+NO_ADDONS_BSD4GRML='1'
+EXIT_ON_MISSING_PACKAGES='1'
+DEFAULT_BOOTOPTIONS="ssh=sekrit" # Be sure you understand what this does before using it
+```
 
 7\. Build your iso.
 
-    echo 'y\nn\ny\ny'\
-        | env -u TMPDIR -u TMP \
-        nice -n 20 \
-        grml-live -A -u -e /path/to/grml64-full_sid_20131001.iso \
-        -c DEBORPHAN,GRMLBASE,GRML_FULL,RELEASE,AMD64,IGNORE,EXTRANIC,ZFSONLINUX
+```
+echo 'y\nn\ny\ny'\
+    | env -u TMPDIR -u TMP \
+    nice -n 20 \
+    grml-live -A -u -e /path/to/grml64-full_sid_20131001.iso \
+    -c DEBORPHAN,GRMLBASE,GRML_FULL,RELEASE,AMD64,IGNORE,EXTRANIC,ZFSONLINUX
+```
 
 (Obviously omit ",ZFSONLINUX" if you don't want it.)
 
