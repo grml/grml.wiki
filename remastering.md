@@ -14,7 +14,7 @@ It is generally assumed that you use the version of grml-live that was
 released with the version of grml you're trying to remaster, though any
 later version should work as well.
 
-- Download grml iso and the assocaited sha1.asc signature from a mirror.
+- Download grml iso and the associated sha1.asc signature from a mirror.
 - Please, verify the downloaded file:
 
     $ gpg --verify grml64_2011.12.iso.sha1.asc
@@ -32,18 +32,6 @@ later version should work as well.
 
 - Enjoy your new ISO in /tmp/grml64/grml_isos/
 
-The list of FAI recipies after the -c option can be taken from the
-following table:
-
-|               |             |
-|:--------------|-------------|
-| grml version  | FAI list    |
-| full 2017.05  | insert here |
-| small 2017.05 | insert here |
-
-The next grml release following 2017.05 will have the list of FAI
-recipies that were used to build the image inside the iso in *insert
-path here*
 
 If you have trouble using these instructions, please join our [IRC
 support channel](https://grml.org/irc/).
@@ -58,8 +46,7 @@ the original squashfs intact. This way, your image stays as close as
 possible to the respective grml release.
 
 This paragraph is a stub. If somebody knows how to do this "remaster
-light" process, please document here. If the grml project does not want
-"remaster light" to be documented, please remove the entire paragraph.
+light" process, please document here.
 
 ## Directly patching the .iso for isolinux configuration
 

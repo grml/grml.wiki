@@ -98,7 +98,7 @@ additional boot-options.
 
 Check out [live-boot
 bugs](https://bugs.debian.org/cgi-bin/pkgreport.cgi?ordering=normal;archive=0;src=live-boot;repeatmerged=0)
-and [Grml's BTS](http://bts.grml.org/).
+and [Grml's BTS](https://github.com/grml/grml/issues).
 
 ### Further Resources
 
