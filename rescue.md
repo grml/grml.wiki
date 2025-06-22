@@ -1,4 +1,4 @@
-# Use grml as a rescue system
+Tools and notes on using Grml as a rescue system, i.e. to rescue another Linux system.
 
 ## data/partition handling
 
@@ -17,18 +17,13 @@
 - autopsy:(frontend to the sleuth kit) finds deleted and existing data
   on alocated and unallocated space on virtually every filesystem.
 
-### ext2/ext3
+### ext2/ext3/ext4
 
 - e2fsprogs: ext2 file system utilities and libraries
 - e2tools: utilities for manipulating files in an ext2/ext3 filesystem
 - e2undel: Undelete utility for the ext2 file system
 - ext2resize: an ext2 filesystem resizer
 - recover: Undelete files on ext2 partitions
-
-### ReiserFS/Reiser4
-
-- reiser4progs: administration utilities for the Reiser4 filesystem
-- reiserfsprogs: User-level tools for ReiserFS filesystems
 
 ### XFS
 
@@ -48,16 +43,16 @@
 
 ## Example Boot GRML Rescue System on HP Proliant Servers
 
-<u>Preliminaries</u>
+Required:
 
 - Access to the server via ILO (ssh)
 - Access to a webserver (optional; for remote grml image)
 
-<u>Configure ILO VSP to COM1</u>
+### Configure ILO VSP to COM1
 
 - Ssh to ilo
 - Power on server or reset server
-
+```
        <code>
        </>hpiLO-> power on
        # or
@@ -75,11 +70,12 @@
        rbsu> SET IPL CD 1
        rbsu> EXIT
        </code>
+```
 
-<u>Insert remote GRML CD image on webserver</u>
+### Insert remote GRML CD image on webserver
 
 - Apache grml image webserver
-
+```
     mkdir /tmp/iloimg
     cat > iloimg-httpd.conf <<HERE
     ServerRoot "/tmp/iloimg"
@@ -92,32 +88,32 @@
     HERE
     # copy grml iso image to /tmp/iloimg
     /usr/sbin/httpd -f /tmp/iloimg/iloimg-httpd.conf -k start
-
+```
 - ILO Settings
-
+```
       <code>
       </>hpiLO-> vm cdrom get
       </>hpiLO-> vm cdrom insert http://xxx.xxx.xxx.xxx:5555/grml_2009.05.iso
       </>hpiLO-> vm cdrom set boot_always
       </>hpiLO-> power warm
       </code>
-
+```
 - Or if the server has an cdrom drive, simply insert grml cd
 
-<u>Start GRML with serial console</u>
+# Start Grml with serial console
 
-- GRML 2009.05:
+## GRML 2009.05
 
-      Just type "serial" at grml boot loader prompt
+Just type "serial" at grml boot loader prompt
 
-- GRML 2009.10:
+## GRML 2009.10
 
-      Press [ESC] to show up grml boot loader prompt on vsp and than "serial"
+Press \[ESC\] to show up grml boot loader prompt on vsp and than "serial"
 
-* GRML 2017.05 on a host with a "real" serial port
+## GRML 2017.05 on a host with a "real" serial port
 
-      * open grml.iso with a hex editor such as dhex on linux
-      * search for the string "vesamenu bootsplash" to find the isolinux.cfg inside the image
-      * remove the # in front of "serial 0 9600"
-      * replace "vesamenu.cfg" with "console.cfg"
-      * If you can't see a prompt on the serial console after booting, you might have attached too late. Hit [TAB] to redisplay the prompt.
+* open grml.iso with a hex editor such as dhex on linux
+* search for the string "vesamenu bootsplash" to find the isolinux.cfg inside the image
+* remove the # in front of "serial 0 9600"
+* replace "vesamenu.cfg" with "console.cfg"
+* If you can't see a prompt on the serial console after booting, you might have attached too late. Hit [TAB] to redisplay the prompt.
