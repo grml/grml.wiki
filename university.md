@@ -41,22 +41,6 @@ and wdiff are also available.
 - bfbtester: a brute force binary tester
 - splint: a tool for statically checking C programs for bugs
 
-### grml and java
-
-The Java implementation by Sun isn't part of grml due to it's overhead.
-We recommend a harddisk installation of grml via
-[grml2hd](https://grml.org/grml2hd/) and installing Sun's Java/JRE
-afterwards. Just get the j2re.bin-file from
-[java.sun.com](http://java.sun.com/downloads/index.html) and then run:
-
-    sudo apt-get install java-package
-    fakeroot make-jpkg j2re-*.bin
-    sudo dpkg -i sun-j2re*.deb
-    update-alternatives --config java
-
-Starting with version 0.5 grml provides the smaller and very fast
-kaffe/jikes-kaffe implementation!
-
 ## writing documents with grml
 
 Students often have to write documents like reports, papers, ADDs

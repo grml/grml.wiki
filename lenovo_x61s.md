@@ -58,14 +58,7 @@ from /lib/libc.so.6) but fdisk v2.12r from util-linux works fine.
 ## Booting and Installing grml/Linux
 
 The X61s doesn't have an optical drive (unless you have a docking
-station of course). I booted grml from USB pen (installing grml on usb
-pen via [grml2usb](usb)) and did a normal
-[grml2hd](https://grml.org/grml2hd/) installation (took about 5 minutes
-overall). As grml supports installation on external USB and firewire
-devices out-of-the-box that's not a big deal. If you want to install
-*plain* Debian (as in: not grml) just boot grml from usb pen and
-install Debian via
-[grml-debootstrap](https://grml.org/grml-debootstrap/).
+station of course).
 
 ## Hardware details
 
@@ -305,7 +298,7 @@ As a reference: I've hibernate Debian package version
 
 Works. All you have to do is adjust /etc/uswsusp.conf:
 
-    # /etc/uswsusp.conf(8) -- Configuration file for s2disk/s2both 
+    # /etc/uswsusp.conf(8) -- Configuration file for s2disk/s2both
     compress = y
     early writeout = y
     resume device = /dev/sda5

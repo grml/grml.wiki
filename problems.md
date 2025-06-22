@@ -1,58 +1,38 @@
 # Problems with grml?
 
-## Problems related to UnionFS/aufs
-
-### 'apt-get install foo' seems to freeze after a while
-
-It seems you are running out of RAM - see 'free' while running
-'apt-get...'. UnionFS and the debian packet management require some more
-RAM for the ramdisk. Some tests showed that at least 164 MB RAM should
-be present for live-installation, otherwise you might run into a freeze.
-
-### Start/Stop of daemons
-
-- Initscript/maintainer-scripts using start-stop-daemon with the
-  ‘--exec’ option might fail running because /proc/$PID/exe points to
-  /GRML/$DAEMON instead of $DAEMON due to the unionfs overlay layout.
-  Just run the start-stop-daemon command without the --exec option. If
-  you want to stop a daemon manually use 'kill $PID'.
-
 ## Problems related to booting
 
 ### I'm dropped to the busybox shell during booting
 
-- If you are being dropped into the busybox shell when booting grml and
-  never get through the whole booting sequence you might want to try
-  bootoptions "debug", and "rootdelay=9" and "break=live-bottom" for
-  further investigations.
-  (break={top,modules,premount,mount,bottom,init} might be interesting
-  as well, especially for grml developers). \[mika\]
+If you are being dropped into the busybox shell when booting grml and
+never get through the whole booting sequence you might want to try
+bootoptions "debug", and "rootdelay=9" and "break=live-bottom" for
+further investigations.
+
+`break={top,modules,premount,mount,bottom,init}` might be interesting
+as well, especially for grml developers.
+
+\[mika\]
 
 ### isolinux fails with 'Could not find kernel image: grml'
 
-- Another warning you might get is 'Unknown keyword in config file'.
-  Your BIOS seems to be broken. The problem has been [reported to
-  isolinux/syslinux
-  upstream](http://syslinux.zytor.com/archives/2006-April/006784.html).
-  Try to boot with 'linux26'. If this still does not work try to boot
-  via [btmgr](http://btmgr.sourceforge.net/download.html). \[mika\]
+Another warning you might get is 'Unknown keyword in config file'.
+
+Your BIOS seems to be broken.
+
+The problem has been [reported to isolinux/syslinux upstream](http://syslinux.zytor.com/archives/2006-April/006784.html).
+Try to boot with 'linux26'.
+If this still does not work try to boot via [btmgr](http://btmgr.sourceforge.net/download.html).
+
+\[mika\]
 
 ### Booting fails with 'mount: Mounting /cdrom/GRML/GRML on /GRML failed: Invalid argument'
 
-- Make sure that the downloaded ISO is ok: compare md5sum of ISO with
-  the one provided [online](https://grml.org/download/)
-- Make sure the CD-R/CD-RW is ok: sometimes there are problems with
-  CD-RWs (this does not have to do with grml but hardware), check it via
-  booting with 'grml testcd' and/or burn the ISO to a CD-R.
-- It still fails? Is it a SCSI-system? Then the appropriate driver could
-  not be loaded. Take a look at [the scsi-cheatcodes](cheatcodes). Try
-  'grml scsi=probe' or 'grml scsi=ask' or 'grml scsi=modulename'.
+Make sure that the downloaded ISO is ok: compare md5sum of ISO with the one provided [online](https://grml.org/download/)
 
-### Booting fails at all
+Make sure the CD-R/CD-RW is ok: sometimes there are problems with CD-RWs (this does not have to do with grml but hardware), check it via booting with 'grml testcd' and/or burn the ISO to a CD-R.
 
-- Try the bootparam "failsafe". Try to figure out which bootoption is
-  relevant for you. Take a look at the [available
-  cheatcodes](cheatcodes).
+It still fails? Is it a SCSI-system? Then the appropriate driver could not be loaded. Take a look at [the scsi-cheatcodes](cheatcodes). Try 'grml scsi=probe' or 'grml scsi=ask' or 'grml scsi=modulename'.
 
 ### Booting from USB or Firewire fails
 
@@ -89,25 +69,6 @@ deactivated DMA via using "grml nodma ide=nodma" at the bootprompt.
 Make sure your laptop uses the right output channel. Try pressing the
 VGA-key on your laptop.
 
-## Problems related to installing grml (grml2hd)
-
-### grml2hd hangs
-
-grml2hd seems to hang? Switch to tty12 and take a look at the syslog. If
-you see something like:
-
-    SQUASHFS error: zlib_fs returned unexpected result 0x........
-    SQUASHFS error: Unable to read cache block [.....]
-    SQUASHFS error: Unable to read inode [.....]
-
-your ISO/CD-ROM very probably is not ok. Verify it via booting with
-"grml testcd". Check your CD low-level via running:
-
-    # readcd -c2scan dev=/dev/cdrom
-
-If the medium really is ok and it still fails try to boot with
-deactivated DMA via using "grml nodma ide=nodma" at the bootprompt.
-
 ## Miscellaneous Problems
 
 ### Set TimeZone
@@ -130,7 +91,7 @@ Set the correct timezone using:
 On my system the time as 1 hour off; This was because the timezone
 wasn't set right, so the DS setting was wrong.
 
-### Auto- fstab
+### Automatic fstab rebuilding
 
 You can turn off auto-fstab in /etc/grml/autoconfig
 
@@ -159,35 +120,6 @@ timed out, then try to restart it at last (restart "portmap" and
 
 Update (2011-07-06): Replace "portmap" service with rpcbind. portmap has
 been removed in grml 2011.5
-
-### Keymapping in X11
-
-the keymap when I boot into GRML are fine in the terminal (I chose UK
-setting on install);
-
-but when I start up X, it switches to a US layout which affects all
-applications including xterm.
-
-A temporary fix is
-
-    sudo setxkbmap gb
-
-[link](http://ubuntuforums.org/showthread.php?t=538674)
-
-But more permanently, make sure the following is in your
-/etc/X11/xorg.conf
-
-     Section "InputDevice"
-             Identifier  "Keyboard0"
-             Option      "CoreKeyboard"
-             Driver      "kbd"
-             Option      "XkbRules"   "xfree86"
-             Option      "XkbRules"   "xorg"
-             Option      "XkbModel"   "pc105"
-             Option      "XkbLayout"  "gb"
-             # Option      "XkbVariant" "nodeadkeys"
-             # Option      "XkbOptions" "ctrl:swapcaps,grp:alt_shift_toggle,grp_led:scroll,compose:menu"
-     EndSection
 
 ### etckeeper
 
@@ -218,31 +150,6 @@ configured for)
 
     cd /etc
     etckeeper init
-
-### RAID
-
-According to <http://grml.supersized.org>
-
-*" using grub on SW-RAID devices is not yet supported "*
-
-[link](http://grml.supersized.org/archives/233-grml2hd-supports-grub-and-rootUUID.html)
-
-Also, this snippet of code allow for grml2hd use with RAID (for target
-RAID device 'md0'):
-
-    SWRAID='mbr-only' grml2hd /dev/md0 -mbr /dev/md0
-
-[link](http://grml.supersized.org/archives/132-grml2hd-and-software-raid-level-1.html)
-
-Note: mkinitrd-tools package is available via stable ftp.de.debian.org
-repository
-
-### Unwanted hibernation
-
-My system kept hibernating when left alone for too long, which on a
-desktop was annoying.
-
-The solution was to edit the settings in '/etc/default/acpi-support'.
 
 ### /etc/resolv.conf not always updated with nameserver
 

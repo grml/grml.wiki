@@ -163,14 +163,6 @@ at the first sector of the USB device. Verify this via running 'cfdisk
 work, use fdisk or \[g\]parted. Also, make sure that the disk is
 bootable. There should be a * (star) below column 'boot'.
 
-## grml2hd on usb/firewire devices
-
-If you installed grml on an external harddisk (usb/firewire) through
-grml2hd please make sure the root= option on the kernelcommand line (in
-lilo/grub) is correct, otherwise booting will fail as the root
-filesystem can not be found. To work around the issue at all you could
-use labels/UUIDs as well.
-
 # Making a bootable grml32/grml64/ubuntu usb-stick
 
 This is surprisingly easy to accomplish in just 4 steps:
