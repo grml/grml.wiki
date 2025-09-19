@@ -39,7 +39,8 @@ It also has tricks not featured in `grml-terminalserver`.
 Necessary steps to integrate Grml in a running network boot setup:
 
 - copy `vmlinuz` and the `initrd.img` from your netboot package to your
-  tftpboot directory (eg. `/srv/tftp/` on Debian)
+  tftpboot directory (eg. `/srv/tftp/` on Debian). Note that those files 
+  can also be taken from inside the ISO.
 - make grml iso **content** available in your nfs directory (eg. `mount
   -o loop grml.iso /live/image`, or just copy to the filesystem (`mount -o
   loop grml.iso /mnt/iso && rsync -a /mnt/iso/ /live/image/`).
