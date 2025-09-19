@@ -128,25 +128,33 @@ So, like the above:
   Where xx.xx.xx.xx is the ip adress of your server. **Restart** the
   dhcpd server. Some tftp setups may require an absolute path for
   filename, but normaly the path is relative to your tftpboot directory.
-- extract the `.squashfs` file from the .ISO, for example:
+- extract the `.squashfs` file from the .ISO (which can then be deleted), for example:
 
       mount grml-full-2025.08-amd64.iso /mnt -o loop
-      cp /mnt/live/grml-full-amd64.squashfs /var/www/html
+      mkdir -p /var/www/html/grml/live
+      cp /mnt/live/grml-full-amd64.squashfs /var/www/html/grml/live
+      umount /mnt
+      rm grml-full-2025.08-amd64.iso
+
+  You can also bind-mount the ISO directly:
+
+      mount grml-full-2025.08-amd64.iso /var/www/html/grml -o loop
+
+  You do not gain much space by doing it the first way: most of the ISO space 
+  is taken up by the `squashfs`, of course
 
   Note that the path to the `squashfs` will vary according to the flavor
   (`full`, `small`) and architecture (e.g. `amd64`), and this pattern
   might change in future GRML releases.
 
 - Add the following lines to your default pxelinux config (adjust the IP
-  and replace `fetch=` according to the
-  Grml flavour, so use "live-media-path=/live/grml32-full" if you're
-  running grml32-full instead of grml64-full for example!):
+  and replace `fetch=` according to the Grml flavour):
 
     label grml-http
     menu DEFAULT
     menu label grml-full-amd64 ^Standard (2025.08, amd64, HTTP boot)
     kernel vmlinuz
-    append initrd=initrd.img fetch=http://192.168.0.1:/grml-full-amd64.squashfs
+    append initrd=initrd.img fetch=http://192.168.0.1:/grml/live/grml-full-amd64.squashfs
 
 Note: the latter step has not been tested yet. It's based on [this article from 2008](https://www.pro-linux.de/kurztipps/2/1432/grml-small-200811-via-pxe-booten-ohne-nfs.html) and IRC discussions from September 2025. If you test this and it works, remove this note (although perhaps keeping the credits to `pro-linux.de`). If it doesn't work and you *do* manage to make it work some way, of course edit this page to reflect it!
 
