@@ -5,20 +5,23 @@ network boot capability is often named PXE (Preboot eXecution
 Environment). This can be very handy to boot into Grml without burning
 CDs, writing USB sticks, etc.
 
-# Booting Grml without grml-terminalserver
+# `grml-terminalserver` introduction
 
 If you do *not* have a PXE environment available yet the easiest way to
 get started with Grml PXE boot is by booting one Grml system from
 USB/CD/DVD and just invoke 'grml-terminalserver' there. This easy-to-use
 tool will guide you through the configuration to set up all the services
 required to get network boot up and running without caring about the
-details. But if you already have PXE infrastructure available or want to
-set it up on your own Grml provides so called netboot packages to easily
-provide Grml inside your PXE infrastructure.
+details.
+
+The rest of this guide details how to, essentially, do the equivalent of what 
+`grml-terminalserver` does, but manually, on an existing server.
+
+It also has tricks not featured in `grml-terminalserver`.
 
 # Requirements
 
-- Unix/Linux server as boot server (Windows works too, but the
+- Unix/Linux server as boot server (Windows may work too, but the
   instructions here are for Linux). The computer needs these services
   installed and configured:
   - DHCP server - provides your computer the IP address and boot
@@ -26,7 +29,7 @@ provide Grml inside your PXE infrastructure.
   - TFTP server - allows your computer to obtain the low-level boot
     files
   - NFS server - give access to the Grml files over the network
-- grml.iso image of the Grml version you want to use.
+- `grml.iso` image of the Grml version you want to use.
 - [grml_netboot_package](terminalserver#grml-netboot-packages)
   that matches your Grml version. This contains the low-level boot files
   and must be the same version as the Grml you use.
@@ -35,32 +38,35 @@ provide Grml inside your PXE infrastructure.
 
 Necessary steps to integrate Grml in a running network boot setup:
 
-- copy vmlinuz and the initrd.img from your netboot package to your
-  tftpboot directory (eg. /srv/tftp/ on Debian)
-- make grml iso **content** available in your nfs directory (eg. mount
-  -o loop grml.iso /live/image, or just copy to the filesystem (mount -o
-  loop grml.iso /mnt/iso && rsync -a /mnt/iso/ /live/image/).
-- export the /live/image (readonly is ok)
-- Add the following lines to your default pxelinux config (adjust the IP
-  and replace "live-media-path=/live/**grml64-full**" according to the
-  Grml flavour, so use "live-media-path=/live/grml32-full" if you're
-  running grml32-full instead of grml64-full for example!):
+- copy `vmlinuz` and the `initrd.img` from your netboot package to your
+  tftpboot directory (eg. `/srv/tftp/` on Debian)
+- make grml iso **content** available in your nfs directory (eg. `mount
+  -o loop grml.iso /live/image`, or just copy to the filesystem (`mount -o
+  loop grml.iso /mnt/iso && rsync -a /mnt/iso/ /live/image/`).
+- export the `/live/image` (`readonly` is ok):
+
+      exportfs :/live/image
+
+  edit /etc/exports to make the export permanent.
+- Add the following lines to your default `pxelinux` config (adjust the IP
+  and replace `live-media-path=/live/grml64-full` according to the
+  Grml flavour, so use `live-media-path=/live/grml32-full` if you're
+  running `grml32-full` instead of `grml64-full` for example!):
 
     LABEL grml
     KERNEL vmlinuz
-    APPEND root=/dev/nfs rw nfsroot=192.168.0.1:/live/image live-media-path=/live/grml64-full/ boot=live lang=us nomce
-        apm=power-off noprompt noeject initrd=initrd.img vga=791
+    APPEND initrd=initrd.img live-media-path=/live/grml64-full/ root=/dev/nfs rw nfsroot=192.168.0.1:/live/image boot=live
 
-- You must give an IP address to the nfsroot option
+  You must give the NFS server IP address to the `nfsroot` option, of course.
 
 - If you encounter "Kernel panic - not syncing: VFS Unable to mount root
-  fs on unknown-block(0,255)" it may be caused by a linebreak in the
+  fs on unknown-block(0,255)" it may be caused by a line break in the
   APPEND section. Make sure all the boot parameters after APPEND are in
-  one long line without linebreaks.
+  one long line without line breaks.
 
-- If you use any nondefault path where your grml-iso content is on your
-  filesystem, do not forget to update your nfsroot accordingly. You must
-  export the directory with the GRML-iso contents directly, you can not
+- If you use any non-default path where your `grml.iso` content is on your
+  filesystem, do not forget to update your `nfsroot` accordingly. You must
+  export the directory with the ISO contents directly, you can not
   export a higher level directory and point to it using live-media-path.
 
     mount -o loop grml.iso /mnt/foo => nfsroot=<IP>:/mnt/foo
@@ -72,25 +78,20 @@ Necessary steps to integrate Grml in a running network boot setup:
 
 - That's it!
 
-## If you don't have a network boot setup
+## Basic network boot setup
 
-Necessary steps to integrate Grml if you don't have a running network
-boot setup:
+The above assumes you already have a DHCP server with PXE configured. 
 
-- Install a dhcp server, an NFS Server and a TFTP Server, if not already
-  done. A very basic setup for the dhcp server will do, see man
-  dhcpd.conf.
-- cp -r everything from the tftpboot directory in the netboot package to
-  your tftpboot directory (eg. /var/lib/tftpboot or /tftpboot on debian,
-  this may depend on the tftp server you installed. I used atftpd which
-  is the server grml-terminalserver uses).
-- make grml iso **content** available via nfs. eg. mount -o loop
-  grml.iso /live/image, or just cp, then
-      exportfs :/live/image
+If you don't, also do those steps to setup a boot server:
 
-  edit /etc/exports to make the export permanent.
-- Edit the file pxelinux.cfg/default in the tftpboot directory. Change
-  the nfsroot= entrys to match your ip and path.
+- Install a DHCP server and a TFTP Server, if not already
+  done. A very basic setup for the DHCP server will do, see man
+  `dhcpd.conf`.
+- copy everything from the `tftpboot` directory in the `netboot` package to
+  your `tftpboot` directory (eg. `/var/lib/tftpboot` or `/srv/tftpboot` on Debian,
+  this may depend on the TFTP server you installed. I used `atftpd` which
+  is the server `grml-terminalserver` uses).
+
 - Add the following entrys to the configuration file of your dhcp
   server:
 
@@ -101,33 +102,21 @@ boot setup:
   dhcpd server. Some tftp setups may require an absolute path for
   filename, but normaly the path is relative to your tftpboot directory.
 
-- That's it!
+At this point, booting a machine on that network segment should boot 
+into the PXE menu.
 
-## If you don't want to run NFS
+# If you don't want to run NFS
 
 If you don't want to setup NFS, you can *still* boot GRML over the network.
 
 You still need to setup a server with DHCP, TFP, HTTP and PXE, where you can at least 
-get a shell in a PXE boot loader (e.g. iPXE) and deliver files over HTTP. 
+get a shell in a PXE boot loader (e.g. iPXE) and deliver files over HTTP.
 
-So, like the above:
+For this, follow the above [Basic network boot setup](#basic-network-boot-setup). Then:
 
-- Install a dhcp server, a web server and a TFTP Server, if not already
-  done. A very basic setup for the dhcp server will do, see man
-  `dhcpd.conf`.
-- `cp -r` everything from the `tftpboot` directory in the netboot package to
-  your tftpboot directory (eg. `/var/lib/tftpboot` or `/srv/tftpboot` on debian,
-  this may depend on the tftp server you installed. I used `atftpd` which
-  is the server `grml-terminalserver` uses).
-- Add the following entry to the configuration file of your DHCP
-  server:
+- install a web server. Apache, Nginx, Caddy, any will do. from here on we assume 
+  files are served from `/var/www/html`
 
-      next-server xx.xx.xx.xx;
-      filename "pxelinux.0";
-
-  Where xx.xx.xx.xx is the ip adress of your server. **Restart** the
-  dhcpd server. Some tftp setups may require an absolute path for
-  filename, but normaly the path is relative to your tftpboot directory.
 - extract the `.squashfs` file from the .ISO (which can then be deleted), for example:
 
       mount grml-full-2025.08-amd64.iso /mnt -o loop
