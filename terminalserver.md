@@ -103,9 +103,54 @@ boot setup:
 
 - That's it!
 
+#### If you don't want to run NFS
+
+If you don't want to setup NFS, you can *still* boot GRML over the network.
+
+You still need to setup a server with DHCP, TFP, HTTP and PXE, where you can at least 
+get a shell in a PXE boot loader (e.g. iPXE) and deliver files over HTTP. 
+
+So, like the above:
+
+- Install a dhcp server, a web server and a TFTP Server, if not already
+  done. A very basic setup for the dhcp server will do, see man
+  `dhcpd.conf`.
+- `cp -r` everything from the `tftpboot` directory in the netboot package to
+  your tftpboot directory (eg. `/var/lib/tftpboot` or `/srv/tftpboot` on debian,
+  this may depend on the tftp server you installed. I used `atftpd` which
+  is the server `grml-terminalserver` uses).
+- Add the following entry to the configuration file of your DHCP
+  server:
+
+      next-server xx.xx.xx.xx;
+      filename "pxelinux.0";
+
+  Where xx.xx.xx.xx is the ip adress of your server. **Restart** the
+  dhcpd server. Some tftp setups may require an absolute path for
+  filename, but normaly the path is relative to your tftpboot directory.
+- extract the `.squashfs` file from the .ISO, for example:
+
+      mount grml-full-2025.08-amd64.iso /mnt -o loop
+      cp /mnt/live/grml-full-amd64.squashfs /var/www/html
+
+  Note that the path to the `squashfs` will vary according to the flavor
+  (`full`, `small`) and architecture (e.g. `amd64`), and this pattern
+  might change in future GRML releases.
+
+- Add the following lines to your default pxelinux config (adjust the IP
+  and replace `fetch=` according to the
+  Grml flavour, so use "live-media-path=/live/grml32-full" if you're
+  running grml32-full instead of grml64-full for example!):
+
+    label grml-http
+    menu DEFAULT
+    menu label grml-full-amd64 ^Standard (2025.08, amd64, HTTP boot)
+    kernel vmlinuz
+    append initrd=initrd.img fetch=http://192.168.0.1:/grml-full-amd64.squashfs
+
 ## Grml netboot packages
 
-The netboot package contains a complete tftpboot directory. It is available from https://grml.org/download/ .
+The netboot package contains a complete tftpboot directory. It is available from https://download.grml.org/ .
 
 - **tftpboot/vmlinuz** - The grml linux kernel image
 - **tftpboot/initrd.img** - Netboot ready initrd
