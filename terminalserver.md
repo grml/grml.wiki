@@ -28,7 +28,7 @@ It also has tricks not featured in `grml-terminalserver`.
     information when booting from network
   - TFTP server - allows your computer to obtain the low-level boot
     files
-  - NFS server - give access to the Grml files over the network
+  - NFS or HTTP server - give access to the Grml files over the network
 - `grml.iso` image of the Grml version you want to use.
 - [grml_netboot_package](terminalserver#grml-netboot-packages)
   that matches your Grml version. This contains the low-level boot files
