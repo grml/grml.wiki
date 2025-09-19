@@ -113,7 +113,12 @@ If you don't want to setup NFS, you can *still* boot GRML over the network.
 You still need to setup a server with DHCP, TFP, HTTP and PXE, where you can at least 
 get a shell in a PXE boot loader (e.g. iPXE) and deliver files over HTTP.
 
-For this, follow the above [Basic network boot setup](#basic-network-boot-setup). Then:
+For this, follow the above [Basic network boot setup](#basic-network-boot-setup). 
+If you already have a PXE server and know what you're doing, you can skip that step,
+but you will need to deploy the `vmlinuz` and `initrd` files to the TFTP server root. 
+Those can be copied from the ISO.
+
+From here on we assume you have a PXE server setup that can boot a linux kernel. Then:
 
 - install a web server. Apache, Nginx, Caddy, any will do. from here on we assume 
   files are served from `/var/www/html`
