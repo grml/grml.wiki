@@ -120,7 +120,7 @@ Those can be copied from the ISO.
 
 From here on we assume you have a PXE server setup that can boot a linux kernel. Then:
 
-- install a web server. Apache, Nginx, Caddy, any will do. from here on we assume 
+- install a web server. Apache, Nginx, Caddy, `python -m http.server -p 80`, any will do. from here on we assume 
   files are served from `/var/www/html`
 
 - extract the `.squashfs` file from the .ISO (which can then be deleted), for example:
