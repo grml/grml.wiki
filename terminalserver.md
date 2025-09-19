@@ -16,7 +16,7 @@ details. But if you already have PXE infrastructure available or want to
 set it up on your own Grml provides so called netboot packages to easily
 provide Grml inside your PXE infrastructure.
 
-## Requirements
+# Requirements
 
 - Unix/Linux server as boot server (Windows works too, but the
   instructions here are for Linux). The computer needs these services
@@ -31,7 +31,7 @@ provide Grml inside your PXE infrastructure.
   that matches your Grml version. This contains the low-level boot files
   and must be the same version as the Grml you use.
 
-## Quick setup guide
+# Quick setup guide
 
 Necessary steps to integrate Grml in a running network boot setup:
 
@@ -72,7 +72,7 @@ Necessary steps to integrate Grml in a running network boot setup:
 
 - That's it!
 
-#### If you don't have a network boot setup
+## If you don't have a network boot setup
 
 Necessary steps to integrate Grml if you don't have a running network
 boot setup:
@@ -103,7 +103,7 @@ boot setup:
 
 - That's it!
 
-#### If you don't want to run NFS
+## If you don't want to run NFS
 
 If you don't want to setup NFS, you can *still* boot GRML over the network.
 
@@ -158,7 +158,7 @@ So, like the above:
 
 Note: the latter step has not been tested yet. It's based on [this article from 2008](https://www.pro-linux.de/kurztipps/2/1432/grml-small-200811-via-pxe-booten-ohne-nfs.html) and IRC discussions from September 2025. If you test this and it works, remove this note (although perhaps keeping the credits to `pro-linux.de`). If it doesn't work and you *do* manage to make it work some way, of course edit this page to reflect it!
 
-## Grml netboot packages
+# Grml netboot packages
 
 The netboot package contains a complete tftpboot directory. It is available from https://download.grml.org/ .
 
