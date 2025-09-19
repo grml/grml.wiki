@@ -148,6 +148,8 @@ So, like the above:
     kernel vmlinuz
     append initrd=initrd.img fetch=http://192.168.0.1:/grml-full-amd64.squashfs
 
+Note: the latter step has not been tested yet. It's based on [this article from 2008](https://www.pro-linux.de/kurztipps/2/1432/grml-small-200811-via-pxe-booten-ohne-nfs.html) and IRC discussions from September 2025. If you test this and it works, remove this note (although perhaps keeping the credits to `pro-linux.de`). If it doesn't work and you *do* manage to make it work some way, of course edit this page to reflect it!
+
 ## Grml netboot packages
 
 The netboot package contains a complete tftpboot directory. It is available from https://download.grml.org/ .
