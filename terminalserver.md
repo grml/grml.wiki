@@ -149,9 +149,9 @@ From here on we assume you have a PXE server setup that can boot a linux kernel.
       menu DEFAULT
       menu label grml-full-amd64 ^Standard (2025.08, amd64, HTTP boot)
       kernel vmlinuz
-      append initrd=initrd.img fetch=http://192.168.0.1/grml/live/grml64-full/grml64-full.squashfs
+      append initrd=initrd.img boot=live fetch=http://192.168.0.1/grml/live/grml64-full/grml64-full.squashfs
 
-Note: the latter step has not been tested yet. It's based on [this article from 2008](https://www.pro-linux.de/kurztipps/2/1432/grml-small-200811-via-pxe-booten-ohne-nfs.html) and IRC discussions from September 2025. If you test this and it works, remove this note (although perhaps keeping the credits to `pro-linux.de`). If it doesn't work and you *do* manage to make it work some way, of course edit this page to reflect it!
+Note: the above is based on [this article from 2008](https://www.pro-linux.de/kurztipps/2/1432/grml-small-200811-via-pxe-booten-ohne-nfs.html) and IRC discussions from September 2025.
 
 # Grml netboot packages
 
