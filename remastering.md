@@ -27,9 +27,9 @@ later version should work as well.
   liking.
   - Also take a look at CHROOT_INSTALL in grml-live.local.
 - Build:
-
+```
     # grml-live -A -V -u -e ~/Downloads/grml64_2011.12.iso -s testing -c DEBORPHAN,GRMLBASE,GRML_FULL,RELEASE,AMD64,IGNORE -r "Remastered" -g grml64 -o /tmp/grml64
-
+```
 - Enjoy your new ISO in /tmp/grml64/grml_isos/
 
 
