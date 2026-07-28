@@ -40,8 +40,8 @@ option.
 
 There is an appropriate entry in the default boot menu of the ISO.
 
-Alternatively, you can pass \`--bootoptions="persistence"\` to
-\`grml2usb\` or \`grml2iso\` when creating your own media.
+Alternatively, you can pass `--bootoptions="persistence"` to
+`grml2usb` or `grml2iso` when creating your own media.
 
 ### Step by step example for a single USB stick
 
@@ -50,7 +50,7 @@ ISO(s) you want to boot) and one ext2/3/4 for your persistent data. Give
 the later the label "persistence" (either by passing "-L persistence" to
 mkfs.ext3 or tune2fs).
 
-Deploy the ISO(s) to the vfat partition with \`grml2usb\` to use
+Deploy the ISO(s) to the vfat partition with `grml2usb` to use
 persistence mode by default:
 
     # grml2usb --bootoptions="persistence" grml64-full_2013.09.iso /dev/sdX1
