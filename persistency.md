@@ -11,10 +11,10 @@ This has been tried last with grml 2017.05
 ### Partition layout
 
 For a partition to be considered for persistence use, it has to have the
-filesystem label "persistence".
+filesystem label `persistence`.
 
-You can override this with the "persistence-label" boot-option like
-"persistence-label=something" (remember the 16 character limit on volume
+You can override this with the `persistence-label` boot-option like
+`persistence-label=something` (remember the 16 character limit on volume
 labels ext2/3/4), which might be handy if you want to use the same
 device with different Grml versions.
 
@@ -35,7 +35,7 @@ system are stored for re-usage) use the following persistence.conf:
 
 ### Booting
 
-To boot Grml in persistence mode you have to use the "persistence" boot
+To boot Grml in persistence mode you have to use the `persistence` boot
 option.
 
 There is an appropriate entry in the default boot menu of the ISO.
@@ -47,7 +47,7 @@ Alternatively, you can pass `--bootoptions="persistence"` to
 
 Create two partitions on your medium, one vfat (about the size of the
 ISO(s) you want to boot) and one ext2/3/4 for your persistent data. Give
-the later the label "persistence" (either by passing "-L persistence" to
+the later the label `persistence` (either by passing `-L persistence` to
 mkfs.ext3 or tune2fs).
 
 Deploy the ISO(s) to the vfat partition with `grml2usb` to use
@@ -89,7 +89,7 @@ works.
 Grml generates /etc/network/interfaces in the boot sequence.
 
 If you want to preserve your changes in the /etc/network/interfaces in
-persistence mode then boot Grml with the "nonetworking" boot-option.
+persistence mode then boot Grml with the `nonetworking` boot-option.
 
 Have a look at [grml-cheatcodes.txt](https://grml.org/cheatcodes) for
 additional boot-options.
