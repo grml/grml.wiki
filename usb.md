@@ -16,9 +16,9 @@ device:
 2.  install using dd
 3.  install using a manual approach
 
-## grml2usb
+## [grml2usb](https://github.com/grml/grml2usb)
 
-<https://git.grml.org/?p=grml2usb.git> will perform all the annoying
+grml2usb will perform all the annoying
 procedures automatically with one single command line for you (except
 for the device partitioning of course)! Make sure you have a recent
 version of the grml2usb Debian package installed. Check out
